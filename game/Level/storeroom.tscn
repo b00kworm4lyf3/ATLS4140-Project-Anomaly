@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dvkyrx60i17ek"]
 
 [ext_resource type="PackedScene" uid="uid://bqsiydljq2bsj" path="res://Models/Player/character_body_3d.tscn" id="1_1eo4h"]
-[ext_resource type="Script" uid="uid://dln4s6213xg3m" path="res://Scripts/storeroom.gd" id="1_h6vdj"]
 [ext_resource type="Script" uid="uid://cbtbi1phib0f" path="res://Scripts/flicker_light.gd" id="2_6leve"]
 
 [sub_resource type="Environment" id="Environment_ahyey"]
@@ -16,7 +15,6 @@ fog_enabled = true
 fog_density = 0.03
 
 [node name="Storeroom" type="Node3D" unique_id=2106615296]
-script = ExtResource("1_h6vdj")
 
 [node name="Architecture" type="Node3D" parent="." unique_id=2071432811]
 
