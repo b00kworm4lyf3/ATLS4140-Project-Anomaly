@@ -13,6 +13,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1839230162]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.34509805, 0.43529412, 0.45490196, 0.6039216)
+
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1568713994]
 anchors_preset = 15
 anchor_right = 1.0
