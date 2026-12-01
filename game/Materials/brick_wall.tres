@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b85leb1f53x5p"]
+
+[ext_resource type="Texture2D" uid="uid://dxyqjny1uold4" path="res://Models/textures/brick_wall_a.png" id="1_ol25g"]
+
+[resource]
+albedo_texture = ExtResource("1_ol25g")
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

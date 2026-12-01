@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bnmpe5qpagkcu"]
+
+[ext_resource type="Texture2D" uid="uid://bwcqug07j7p1n" path="res://Models/textures/stone_slab.png" id="1_aw7dl"]
+
+[resource]
+albedo_texture = ExtResource("1_aw7dl")
+roughness = 0.85
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

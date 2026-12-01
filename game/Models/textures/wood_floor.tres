@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cljii48nh02s5"]
+
+[ext_resource type="Texture2D" uid="uid://cqhk2ybcj35rs" path="res://Models/Items/floor_floor.png" id="1_mslai"]
+
+[resource]
+albedo_texture = ExtResource("1_mslai")
+roughness = 0.8
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

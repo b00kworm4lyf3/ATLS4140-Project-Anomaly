@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dvkyrx60i17ek"]
 
 [ext_resource type="PackedScene" uid="uid://bqsiydljq2bsj" path="res://Models/Player/character_body_3d.tscn" id="1_1eo4h"]
+[ext_resource type="Material" uid="uid://b85leb1f53x5p" path="res://Materials/brick_wall.tres" id="1_ugsol"]
+[ext_resource type="Material" uid="uid://bnmpe5qpagkcu" path="res://Materials/stone_floor.tres" id="2_1csyy"]
 [ext_resource type="Script" uid="uid://cbtbi1phib0f" path="res://Scripts/flicker_light.gd" id="2_6leve"]
+[ext_resource type="Material" uid="uid://c0alqavwl1vpa" path="res://Materials/wood_floor.tres" id="3_vtq7t"]
+[ext_resource type="Material" uid="uid://cljii48nh02s5" path="res://Models/textures/wood_floor.tres" id="4_bb0dm"]
+[ext_resource type="PackedScene" uid="uid://dysypqv2l18dx" path="res://Models/Items/Vase1.glb" id="5_xesp1"]
+[ext_resource type="PackedScene" uid="uid://c38mkdaxd2n25" path="res://Models/Items/Gem_Sharp.glb" id="6_q45v0"]
+[ext_resource type="PackedScene" uid="uid://d4c4i1iela8py" path="res://Models/Items/Gem_fat.glb" id="7_fwbs1"]
+[ext_resource type="PackedScene" uid="uid://cn0wigh8ob2x6" path="res://Models/Items/Coin.glb" id="8_xb1tv"]
 
 [sub_resource type="Environment" id="Environment_ahyey"]
 background_mode = 1
@@ -41,21 +49,26 @@ size = Vector3(14.6, 6.3, 14.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 6)
 operation = 2
 size = Vector3(16, 5, 12)
+material = ExtResource("1_ugsol")
 
 [node name="DockInner" type="CSGBox3D" parent="Architecture/Shell" unique_id=955924182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 15.3)
 operation = 2
 size = Vector3(9, 5, 6)
+material = ExtResource("1_ugsol")
 
 [node name="HallInner" type="CSGBox3D" parent="Architecture/Shell" unique_id=478621526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 2.5, 6)
 operation = 2
 size = Vector3(10, 5, 3.5)
+material = ExtResource("1_ugsol")
 
 [node name="VaultInner" type="CSGBox3D" parent="Architecture/Shell" unique_id=1130564403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, 3.5, 6)
+material_override = ExtResource("1_ugsol")
 operation = 2
 size = Vector3(14, 7, 14)
+material = ExtResource("1_ugsol")
 
 [node name="DoorSouth" type="CSGBox3D" parent="Architecture/Shell" unique_id=1388457900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 12)
@@ -72,40 +85,71 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.45, 1.5, 6)
 operation = 2
 size = Vector3(1, 3, 2.5)
 
+[node name="ArchiveFloor" type="CSGBox3D" parent="Architecture" unique_id=1082751912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.025, 6)
+use_collision = true
+size = Vector3(16, 0.05, 12)
+material = ExtResource("2_1csyy")
+
+[node name="DockFloor" type="CSGBox3D" parent="Architecture" unique_id=878472171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.025, 15.3)
+use_collision = true
+size = Vector3(9, 0.05, 6)
+material = ExtResource("2_1csyy")
+
+[node name="HallFloor" type="CSGBox3D" parent="Architecture" unique_id=655376400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 0.025, 6)
+use_collision = true
+size = Vector3(10, 0.05, 3.5)
+material = ExtResource("2_1csyy")
+
+[node name="VaultFloor" type="CSGBox3D" parent="Architecture" unique_id=304211918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, 0.025, 6)
+use_collision = true
+size = Vector3(14, 0.05, 14)
+material = ExtResource("2_1csyy")
+
 [node name="Props" type="Node3D" parent="." unique_id=284028735]
 
 [node name="ShelfA" type="CSGBox3D" parent="Props" unique_id=287360410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.2, 6.8)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(0.6, 2.4, 7)
 
 [node name="ShelfB" type="CSGBox3D" parent="Props" unique_id=1702925938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.2, 6.8)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(0.6, 2.4, 7)
 
 [node name="ShelfC" type="CSGBox3D" parent="Props" unique_id=665787716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1.2, 6.8)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(0.6, 2.4, 7)
 
 [node name="Desk" type="CSGBox3D" parent="Props" unique_id=730465396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0.45, 3.9)
+material_override = ExtResource("4_bb0dm")
 use_collision = true
 size = Vector3(3, 0.9, 1)
 
 [node name="Crate1" type="CSGBox3D" parent="Props" unique_id=96642326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.6, 9.8)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(1.2, 1.2, 1.2)
 
 [node name="Crate2" type="CSGBox3D" parent="Props" unique_id=1785505766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.1, 0.6, 10.4)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(1.2, 1.2, 1.2)
 
 [node name="Crate3" type="CSGBox3D" parent="Props" unique_id=1626342988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 1.7, 9.8)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 
 [node name="RollUpDoor" type="CSGBox3D" parent="Props" unique_id=1187701419]
@@ -115,66 +159,102 @@ size = Vector3(4, 3.5, 0.1)
 
 [node name="CashInCounter" type="CSGBox3D" parent="Props" unique_id=1554191141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 17.2)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(2.5, 1, 1)
 
 [node name="Pallet" type="CSGBox3D" parent="Props" unique_id=934971182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.15, 16)
+material_override = ExtResource("2_1csyy")
 use_collision = true
 size = Vector3(1.2, 0.3, 1.2)
 
 [node name="Dais" type="CSGBox3D" parent="Props" unique_id=1533205918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, 0.15, 6)
+material_override = ExtResource("2_1csyy")
 use_collision = true
 size = Vector3(4, 0.3, 5)
 
 [node name="Sarcophagus" type="CSGBox3D" parent="Props" unique_id=320595199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, 0.85, 6)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(1.2, 1.1, 2.6)
 
 [node name="PedestalNW" type="CSGBox3D" parent="Props" unique_id=299864017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6, 0.55, 2.5)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(0.8, 1.1, 0.8)
 
 [node name="PedestalNE" type="CSGBox3D" parent="Props" unique_id=2052950256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 0.55, 2.5)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(0.8, 1.1, 0.8)
 
 [node name="PedestalSW" type="CSGBox3D" parent="Props" unique_id=1191943195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6, 0.55, 9.5)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(0.8, 1.1, 0.8)
 
 [node name="PedestalSE" type="CSGBox3D" parent="Props" unique_id=991523236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 0.55, 9.5)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(0.8, 1.1, 0.8)
 
 [node name="StatueL" type="CSGBox3D" parent="Props" unique_id=355155703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1.6, -0.2)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(1.2, 3.2, 1.2)
 
 [node name="StatueR" type="CSGBox3D" parent="Props" unique_id=769478469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.2, 1.6, -0.2)
+material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(1.2, 3.2, 1.2)
 
 [node name="VaultCrateA" type="CSGBox3D" parent="Props" unique_id=1459136204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0.7, 12)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(1.4, 1.4, 1.4)
 
 [node name="VaultCrateB" type="CSGBox3D" parent="Props" unique_id=38692439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.6, 12.2)
+material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(1.2, 1.2, 1.2)
 
+[node name="Vase1" parent="Props" unique_id=1598005939 instance=ExtResource("5_xesp1")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 27.136919, 0.19394255, 3.9969769)
+
+[node name="Vase3" parent="Props" unique_id=1116661347 instance=ExtResource("5_xesp1")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
+
+[node name="Vase2" parent="Props" unique_id=1420788163 instance=ExtResource("5_xesp1")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 40.09244, 0.19394255, 3.9969769)
+
+[node name="Gem_Sharp" parent="Props" unique_id=2075481011 instance=ExtResource("6_q45v0")]
+transform = Transform3D(0.018243838, -0.046552792, 2.0348871e-09, 0, -2.1855695e-09, -0.05, 0.046552792, 0.018243838, -7.9746343e-10, 37.61363, 1.1630841, 2.5250826)
+
+[node name="Gem_Sharp2" parent="Props" unique_id=170292584 instance=ExtResource("6_q45v0")]
+transform = Transform3D(0.045091625, -0.021604288, 9.443534e-10, 0, -2.1855695e-09, -0.05, 0.021604288, 0.045091625, -1.9710178e-09, 37.61363, 1.1630841, 9.497933)
+
+[node name="Gem_fat" parent="Props" unique_id=1207489091 instance=ExtResource("7_fwbs1")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 35.274494, 0.45620084, -0.429623)
+
+[node name="Coin" parent="Props" unique_id=1733802825 instance=ExtResource("8_xb1tv")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 27.017994, 0.0891377, 11.393005)
+
+[node name="Coin2" parent="Props" unique_id=104391621 instance=ExtResource("8_xb1tv")]
+transform = Transform3D(0.18793853, 0.06840403, 0, -0.06840403, 0.18793853, 0, 0, 0, 0.2, 27.254221, 0.122004956, 11.448944)
+
 [node name="Player" parent="." unique_id=1724800339 instance=ExtResource("1_1eo4h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 15.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 15.5)
 
 [node name="DebugFlashlight" type="SpotLight3D" parent="Player/CameraPivot/SpringArm3D/Camera3D" parent_id_path=PackedInt32Array(1724800339, 1445311647) index="0" unique_id=1047123360]
 light_energy = 2.0
