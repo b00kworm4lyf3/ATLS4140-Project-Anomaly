@@ -3,8 +3,8 @@ extends Node3D
 const PickUp = preload("res://Models/pick_up/pick_up.tscn")
 
 @onready var player: CharacterBody3D = $CharacterBody3D
-@onready var item_inventory: PanelContainer = $UI/ItemInventory
-@onready var tool_inventory: PanelContainer = $UI/ToolInventory
+@onready var item_inventory: PanelContainer = $UI/InventoryInterface/ItemInventory
+@onready var tool_inventory: PanelContainer = $UI/InventoryInterface/ToolInventory
 @onready var inspect_overlay: CanvasLayer = $inspectOverlay
 
 

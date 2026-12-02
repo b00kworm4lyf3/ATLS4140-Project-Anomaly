@@ -4,14 +4,13 @@ signal drop_slot_data(slot_data: SlotData)
 
 var grabbed_slot_data: SlotData
 
-@onready var player_inventory: PanelContainer = $PlayerInventory
 @onready var grabbed_slot: PanelContainer = $GrabbedSlot
 @onready var tool_inventory: PanelContainer = $ToolInventory
 @onready var item_inventory: PanelContainer = $ItemInventory
 
-func _physics_process(delta: float) -> void:
-	if grabbed_slot.visible:
-		grabbed_slot.global_position = get_global_mouse_position() + Vector2(5, 5)
+#func _physics_process(delta: float) -> void:
+	#if grabbed_slot.visible:
+		#grabbed_slot.global_position = get_global_mouse_position() + Vector2(5, 5)
 		
 func set_item_inventory_data(inventory_data: InventoryData) -> void:
 	inventory_data.inventory_interact.connect(on_inventory_interact)
