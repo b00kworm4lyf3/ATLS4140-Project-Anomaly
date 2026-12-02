@@ -13,11 +13,13 @@ extends CharacterBody3D
 var _camera_input_direction := Vector2.ZERO
 var _last_movement_direction := Vector3.BACK
 var _gravity := -30.0
+var _inspect_target: Inspectable = null
 
 @onready var _camera_pivot: Node3D = %CameraPivot
 @onready var _camera: Camera3D = %Camera3D
 @onready var _skin: MeshInstance3D = %MeshInstance3D
 @onready var interact_ray: RayCast3D = %InteractRay
+@onready var _eye_cam: Camera3D = %EyeCam
 
 signal toggle_inventory
 signal inspect_req(item_data: ItemData, view_basis: Basis)
@@ -48,6 +50,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target = interact_ray.get_collider()
 		print("ray hit: ", target) #DEBUG
 		if target is Inspectable:
+			_inspect_target = target
+			_skin.visible = false
+			target.visible = false
 			var view_basis: Basis = (_camera.global_basis.inverse() * target.global_basis).orthonormalized()
 			inspect_req.emit(target.item_data, view_basis)
 		
@@ -97,3 +102,13 @@ func get_drop_position() -> Vector3:
 	var direction = -_camera_pivot.global_transform.basis.z
 	direction.y = 0.0
 	return global_position + Vector3.UP + direction.normalized() * 6.0
+
+func end_inspect() -> void:
+	_skin.visible = true
+
+	if not _inspect_target:
+		return
+	#if collect: will probably need item data? can send it in, remove .unbind(2) in test_main script
+	else:
+		_inspect_target.visible = true
+	_inspect_target = null

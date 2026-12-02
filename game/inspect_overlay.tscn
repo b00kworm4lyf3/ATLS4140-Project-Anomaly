@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cam2mjiseuqxh" path="res://Scripts/inspect_overlay.gd" id="1_h1raf"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h1raf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wgvho"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7rte3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hq3tw"]
+
 [node name="inspectOverlay" type="CanvasLayer" unique_id=868785865]
 script = ExtResource("1_h1raf")
 
@@ -45,3 +53,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
 [node name="itemPivot" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=543132397]
 unique_name_in_owner = true
+
+[node name="BackButton" type="Button" parent="." unique_id=1527342321]
+offset_right = 100.0
+offset_bottom = 71.0
+theme_override_colors/font_focus_color = Color(0.9122825, 0.8062316, 0.39418602, 1)
+theme_override_colors/font_pressed_color = Color(0.99546796, 0.773694, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9122825, 0.8062316, 0.39418602, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9122825, 0.8062316, 0.39418602, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h1raf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wgvho")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7rte3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hq3tw")
+text = "↩"
+
+[node name="Collect" type="Button" parent="." unique_id=769095541]
+offset_left = 839.0
+offset_top = 472.0
+offset_right = 1114.0
+offset_bottom = 596.0
+theme_override_font_sizes/font_size = 50
+text = "Collect"
+
+[node name="Label" type="Label" parent="." unique_id=985737334]
+offset_left = 409.0
+offset_top = -53.0
+offset_right = 697.0
+offset_bottom = 122.0
+text = "item description goes here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=969309094]
+offset_left = 4.0
+offset_top = 451.0
+offset_right = 292.0
+offset_bottom = 626.0
+text = "item description goes here"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://cg5jqrjmr17h8"]
 
-[ext_resource type="PackedScene" uid="uid://bvok0wp8d747h" path="res://Inventory/slot.tscn" id="1_c4vo5"]
 [ext_resource type="Script" uid="uid://bwhcj60a6spkn" path="res://Scripts/test_main.gd" id="1_cqdos"]
 [ext_resource type="PackedScene" uid="uid://dptsgiip0t76p" path="res://Models/Items/floor.glb" id="1_njov2"]
 [ext_resource type="PackedScene" uid="uid://bqsiydljq2bsj" path="res://Models/Player/character_body_3d.tscn" id="2_njov2"]
-[ext_resource type="PackedScene" uid="uid://b3qccd0jpwe78" path="res://Inventory/inventory.tscn" id="2_vwb7u"]
 [ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="3_cqdos"]
 [ext_resource type="PackedScene" uid="uid://rnxo4in370gt" path="res://inspectable.tscn" id="7_cqdos"]
 [ext_resource type="Resource" uid="uid://m3ek6h25jdf6" path="res://Models/Items/gem_fat.tres" id="8_r6p7k"]
@@ -36,12 +34,6 @@ shadow_enabled = true
 [node name="UI" type="CanvasLayer" parent="." unique_id=1788770591]
 process_mode = 3
 layer = 2
-
-[node name="Slot" parent="UI" unique_id=1413945710 instance=ExtResource("1_c4vo5")]
-offset_right = 64.0
-offset_bottom = 64.0
-
-[node name="Inventory" parent="UI" unique_id=1669501681 instance=ExtResource("2_vwb7u")]
 
 [node name="inspectOverlay" parent="." unique_id=868785865 instance=ExtResource("3_cqdos")]
 visible = false
