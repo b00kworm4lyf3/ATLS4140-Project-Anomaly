@@ -8,6 +8,8 @@ extends CharacterBody3D
 @export var acceleration := 20.0
 @export var rotation_speed := 12.0
 @export var jump_impulse := 12.0
+
+@export_group("Inventory")
 @export var inventory_data: InventoryData
 
 var _camera_input_direction := Vector2.ZERO
@@ -21,7 +23,6 @@ var _inspect_target: Inspectable = null
 @onready var interact_ray: RayCast3D = %InteractRay
 @onready var _eye_cam: Camera3D = %EyeCam
 
-signal toggle_inventory
 signal inspect_req(item_data: ItemData, view_basis: Basis)
 
 func _ready() -> void:
@@ -30,8 +31,8 @@ func _ready() -> void:
 	interact_ray.add_exception(self)
 
 func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("left_click"):
-		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event.is_action_pressed("left_click"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -43,8 +44,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_camera_motion:
 		_camera_input_direction = event.screen_relative * mouse_sensitivity
 	
-	if Input.is_action_just_pressed("inventory"):
-		toggle_inventory.emit()
 
 	if event.is_action_pressed("left_click") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var target = interact_ray.get_collider()
