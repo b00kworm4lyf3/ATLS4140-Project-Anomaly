@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://dvkyrx60i17ek"]
 
 [ext_resource type="PackedScene" uid="uid://bqsiydljq2bsj" path="res://Models/Player/character_body_3d.tscn" id="1_1eo4h"]
+[ext_resource type="Script" uid="uid://bwhcj60a6spkn" path="res://Scripts/test_main.gd" id="1_6cmfq"]
+[ext_resource type="PackedScene" uid="uid://bvok0wp8d747h" path="res://Inventory/slot.tscn" id="1_fwbs1"]
 [ext_resource type="Material" uid="uid://b85leb1f53x5p" path="res://Materials/brick_wall.tres" id="1_ugsol"]
 [ext_resource type="Material" uid="uid://bnmpe5qpagkcu" path="res://Materials/stone_floor.tres" id="2_1csyy"]
 [ext_resource type="Script" uid="uid://cbtbi1phib0f" path="res://Scripts/flicker_light.gd" id="2_6leve"]
+[ext_resource type="PackedScene" uid="uid://b3qccd0jpwe78" path="res://Inventory/inventory.tscn" id="2_xb1tv"]
 [ext_resource type="Material" uid="uid://c0alqavwl1vpa" path="res://Materials/wood_floor.tres" id="3_vtq7t"]
+[ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="3_xb1tv"]
 [ext_resource type="Material" uid="uid://cljii48nh02s5" path="res://Models/textures/wood_floor.tres" id="4_bb0dm"]
 [ext_resource type="PackedScene" uid="uid://dysypqv2l18dx" path="res://Models/Items/Vase1.glb" id="5_xesp1"]
 [ext_resource type="PackedScene" uid="uid://c38mkdaxd2n25" path="res://Models/Items/Gem_Sharp.glb" id="6_q45v0"]
 [ext_resource type="PackedScene" uid="uid://d4c4i1iela8py" path="res://Models/Items/Gem_fat.glb" id="7_fwbs1"]
 [ext_resource type="PackedScene" uid="uid://cn0wigh8ob2x6" path="res://Models/Items/Coin.glb" id="8_xb1tv"]
+[ext_resource type="PackedScene" uid="uid://rnxo4in370gt" path="res://inspectable.tscn" id="9_8rc8y"]
+[ext_resource type="Resource" uid="uid://b85hjdvlwx124" path="res://Models/Items/Vase1.tres" id="10_6cmfq"]
 
 [sub_resource type="Environment" id="Environment_ahyey"]
 background_mode = 1
@@ -23,6 +29,23 @@ fog_enabled = true
 fog_density = 0.03
 
 [node name="Storeroom" type="Node3D" unique_id=2106615296]
+script = ExtResource("1_6cmfq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=664576047]
+environment = SubResource("Environment_ahyey")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=190520388]
+process_mode = 3
+layer = 2
+
+[node name="Slot" parent="UI" unique_id=1413945710 instance=ExtResource("1_fwbs1")]
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="Inventory" parent="UI" unique_id=1669501681 instance=ExtResource("2_xb1tv")]
+
+[node name="inspectOverlay" parent="." unique_id=868785865 instance=ExtResource("3_xb1tv")]
+visible = false
 
 [node name="Architecture" type="Node3D" parent="." unique_id=2071432811]
 
@@ -229,8 +252,9 @@ material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(1.2, 1.2, 1.2)
 
-[node name="Vase1" parent="Props" unique_id=1598005939 instance=ExtResource("5_xesp1")]
+[node name="inspectable_vase1" parent="Props" unique_id=1959001064 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 27.136919, 0.19394255, 3.9969769)
+item_data = ExtResource("10_6cmfq")
 
 [node name="Vase3" parent="Props" unique_id=1116661347 instance=ExtResource("5_xesp1")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
@@ -335,9 +359,6 @@ size = Vector3(10.6, 0.3, 4.1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, 6.15, 6)
 use_collision = true
 size = Vector3(14.6, 0.3, 14.6)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=664576047]
-environment = SubResource("Environment_ahyey")
 
 [node name="Lights" type="Node3D" parent="." unique_id=1916709095]
 
