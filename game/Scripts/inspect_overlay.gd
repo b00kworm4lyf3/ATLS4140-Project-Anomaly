@@ -14,10 +14,12 @@ var _dragging := false
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     hide()
-    if test_item:
+    if test_item: #DEBUG
         open.call_deferred(test_item)
+    $BackButton.pressed.connect(close.bind(false))
 
-func open(item_data: ItemData, view_basis := Basis.IDENTITY) -> void:
+func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = null) -> void:
+    print("inspecting: ", item_data.resource_path, " curse: ", curse)  # DEBUG
     _item_data = item_data
     for child in pivot.get_children():
         child.queue_free()
@@ -36,6 +38,9 @@ func close(collect: bool) -> void:
 func _unhandled_input(event: InputEvent) -> void:
     if not visible:
         return
+    if event.is_action_pressed("ui_cancel"):
+        close(false)
+        get_viewport().set_input_as_handled()
     if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
         _dragging = event.pressed
     elif event is InputEventMouseMotion and _dragging:
