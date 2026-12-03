@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cu63a4si6wy4v"]
+
+[ext_resource type="ArrayMesh" uid="uid://bfi7bgpbgu0en" path="res://Models/Items/meshes/fat_gem_mesh.tres" id="1_ajmeo"]
+
+[node name="Gem_fat" type="Node3D" unique_id=1158603564]
+
+[node name="gem_1" type="MeshInstance3D" parent="." unique_id=437931611]
+mesh = ExtResource("1_ajmeo")

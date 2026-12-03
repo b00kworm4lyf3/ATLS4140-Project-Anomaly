@@ -7,11 +7,15 @@ const Slot = preload("res://Inventory/slot.tscn")
 @export var start_index: int = 0
 @export var end_index: int = 5
 @export var selection_keys: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]
+@export var vertical : bool
 
 var selected_index: int = 0
 var inventory_data_reference: InventoryData
 
-@onready var h_box_container: HBoxContainer = $MarginContainer/HBoxContainer
+@onready var box_container: BoxContainer = $MarginContainer/BoxContainer
+
+func _ready() -> void:
+	box_container.vertical = vertical
 
 #func _unhandled_key_input(event: InputEvent) -> void:
 	#if not event.is_pressed() or event.is_echo():
@@ -33,12 +37,12 @@ func set_inventory_data(inventory_data: InventoryData) -> void:
 		
 
 func populate_hot_bar(inventory_data: InventoryData) -> void:
-	for child in h_box_container.get_children():
+	for child in box_container.get_children():
 			child.queue_free()
 		
 	for slot_data in inventory_data.slot_datas.slice(start_index, end_index):
 		var slot = Slot.instantiate()
-		h_box_container.add_child(slot)
+		box_container.add_child(slot)
 		
 		if slot_data:
 			slot.set_slot_data(slot_data)

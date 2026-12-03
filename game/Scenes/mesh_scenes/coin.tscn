@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://yd6rddggq68v"]
+
+[ext_resource type="ArrayMesh" uid="uid://vclwg1bw828o" path="res://Models/Items/meshes/coin_mesh.tres" id="1_wqs6p"]
+
+[node name="Coin" type="Node3D" unique_id=178275395]
+
+[node name="coin" type="MeshInstance3D" parent="." unique_id=1116825222]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("1_wqs6p")

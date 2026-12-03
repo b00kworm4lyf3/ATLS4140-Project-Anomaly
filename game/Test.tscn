@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://rnxo4in370gt" path="res://inspectable.tscn" id="7_cqdos"]
 [ext_resource type="Resource" uid="uid://m3ek6h25jdf6" path="res://Models/Items/gem_fat.tres" id="8_r6p7k"]
 [ext_resource type="Script" uid="uid://d2f1hl4al2d5d" path="res://Scripts/inventory_interface.gd" id="8_vwb7u"]
+[ext_resource type="Script" uid="uid://canj6bd6ah6tu" path="res://Scripts/inventory_data_tool.gd" id="9_d1b21"]
 [ext_resource type="Resource" uid="uid://cqdnllmt3l7si" path="res://Models/Items/gem_sharp.tres" id="9_rc7cs"]
 [ext_resource type="Script" uid="uid://crewve37xqu44" path="res://Scripts/slot_data.gd" id="10_cqdos"]
 [ext_resource type="Resource" uid="uid://b85hjdvlwx124" path="res://Models/Items/Vase1.tres" id="11_r6p7k"]
@@ -27,8 +28,13 @@ sky = SubResource("Sky_2au82")
 
 [sub_resource type="Resource" id="Resource_vwb7u"]
 script = ExtResource("6_r6p7k")
-slot_datas = Array[ExtResource("10_cqdos")]([null, null, null, null, null, null, null])
+slot_datas = Array[ExtResource("10_cqdos")]([null, null, null, null, null])
 metadata/_custom_type_script = "uid://c005f7gapg6yy"
+
+[sub_resource type="Resource" id="Resource_h1raf"]
+script = ExtResource("9_d1b21")
+slot_datas = Array[ExtResource("10_cqdos")]([null, null])
+metadata/_custom_type_script = "uid://canj6bd6ah6tu"
 
 [node name="Node3D" type="Node3D" unique_id=1860616680]
 script = ExtResource("1_c4vo5")
@@ -46,40 +52,42 @@ layer = 2
 
 [node name="InventoryInterface" type="Control" parent="UI" unique_id=108712007]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("8_vwb7u")
 
-[node name="ItemInventory" parent="UI/InventoryInterface" unique_id=627502386 instance=ExtResource("4_r6p7k")]
+[node name="ItemHotBar" parent="UI/InventoryInterface" unique_id=627502386 instance=ExtResource("4_r6p7k")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 380.0
-offset_top = 495.0
-offset_right = 732.0
-offset_bottom = 575.0
+offset_left = -176.0
+offset_top = -98.0
+offset_right = 176.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ToolInventory" parent="UI/InventoryInterface" unique_id=475851420 instance=ExtResource("4_r6p7k")]
+[node name="ToolHotBar" parent="UI/InventoryInterface" unique_id=475851420 instance=ExtResource("4_r6p7k")]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 1210.0
-offset_top = 230.0
-offset_right = 1226.0
-offset_bottom = 310.0
+offset_left = -42.0
+offset_top = -40.0
+offset_right = -26.0
 grow_horizontal = 0
 grow_vertical = 2
-rotation = 1.5707964
 end_index = 2
+vertical = true
 
 [node name="inspectOverlay" parent="." unique_id=868785865 instance=ExtResource("3_cqdos")]
 visible = false
@@ -89,6 +97,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -3.1014223, 0)
 
 [node name="CharacterBody3D" parent="." unique_id=1724800339 instance=ExtResource("2_njov2")]
 inventory_data = SubResource("Resource_vwb7u")
+tool_data = SubResource("Resource_h1raf")
 
 [node name="Inspectable_Gem_fat" parent="." unique_id=1959001064 instance=ExtResource("7_cqdos")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.946487, 4.064343, 0)

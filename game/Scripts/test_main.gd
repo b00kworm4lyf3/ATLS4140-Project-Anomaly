@@ -5,4 +5,4 @@ extends Node3D
 
 func _ready() -> void:
 	player.inspect_req.connect(inspect_overlay.open)
-	inspect_overlay.exit.connect(player.end_inspect.unbind(2))
+	inspect_overlay.exit.connect(player.end_inspect)

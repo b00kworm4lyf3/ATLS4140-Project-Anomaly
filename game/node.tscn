@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dmtje1sbfbelm"]
+
+[ext_resource type="PackedScene" uid="uid://66rsr4mvt62k" path="res://Models/Items/icons/icon_creator.tscn" id="1_j2q8x"]
+[ext_resource type="ArrayMesh" uid="uid://dijj3yk2m804p" path="res://Models/Items/meshes/vase_mesh.tres" id="2_j2q8x"]
+
+[node name="Node" type="Node" unique_id=1838497949]
+
+[node name="IconCreator" parent="." unique_id=1706372335 instance=ExtResource("1_j2q8x")]
+mesh_to_snapshot = ExtResource("2_j2q8x")
+snapshot_name = "vase"

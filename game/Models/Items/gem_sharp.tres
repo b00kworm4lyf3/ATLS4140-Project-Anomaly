@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d4fqbspmqe5wo" path="res://Scripts/item_data.gd" id="1_jekyb"]
 [ext_resource type="PackedScene" uid="uid://c38mkdaxd2n25" path="res://Models/Items/Gem_Sharp.glb" id="1_qv2dm"]
-[ext_resource type="Texture2D" uid="uid://tc16f874hgt1" path="res://icon.svg" id="3_sp70h"]
+[ext_resource type="Texture2D" uid="uid://dedt1k4s487vp" path="res://Models/Items/icons/sharp_gem.png" id="3_qv2dm"]
 
 [resource]
 script = ExtResource("1_jekyb")
 name = "Sharp Gem"
-texture = ExtResource("3_sp70h")
+texture = ExtResource("3_qv2dm")
 model = ExtResource("1_qv2dm")
 metadata/_custom_type_script = "uid://d4fqbspmqe5wo"
