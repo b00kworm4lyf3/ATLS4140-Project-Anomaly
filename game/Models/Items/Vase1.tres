@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dysypqv2l18dx" path="res://Models/Items/Vase1.glb" id="1_8wlc6"]
 [ext_resource type="Script" uid="uid://d4fqbspmqe5wo" path="res://Scripts/item_data.gd" id="2_x7tmc"]
-[ext_resource type="Texture2D" uid="uid://tc16f874hgt1" path="res://icon.svg" id="3_d3rtg"]
+[ext_resource type="Texture2D" uid="uid://m1y2te5kc7qa" path="res://Models/Items/icons/vase.png" id="3_8wlc6"]
 
 [resource]
 script = ExtResource("2_x7tmc")
 name = "Vase1"
-texture = ExtResource("3_d3rtg")
+texture = ExtResource("3_8wlc6")
 model = ExtResource("1_8wlc6")
 metadata/_custom_type_script = "uid://d4fqbspmqe5wo"

@@ -11,6 +11,7 @@ extends CharacterBody3D
 
 @export_group("Inventory")
 @export var inventory_data: InventoryData
+@export var tool_data: InventoryDataTool
 
 var _camera_input_direction := Vector2.ZERO
 var _last_movement_direction := Vector3.BACK
@@ -101,12 +102,19 @@ func get_drop_position() -> Vector3:
 	direction.y = 0.0
 	return global_position + Vector3.UP + direction.normalized() * 6.0
 
-func end_inspect() -> void:
+func end_inspect(item_data: ItemData, item_collected: bool) -> void:
 	_skin.visible = true
 
 	if not _inspect_target:
 		return
 	#if collect: will probably need item data? can send it in, remove .unbind(2) in test_main script
+	elif item_collected:
+		var slot_to_be_placed: SlotData = SlotData.new()
+		slot_to_be_placed.item_data = item_data
+		if inventory_data.pick_up_slot_data(slot_to_be_placed):
+			_inspect_target.queue_free()
+		else:
+			_inspect_target.visible = true
 	else:
 		_inspect_target.visible = true
 	_inspect_target = null
