@@ -10,6 +10,7 @@ class_name Inspectable
 
 var _model: Node3D
 var _shapes: Array[CollisionShape3D] = []
+var curse: CurseProf = null
 
 func _ready() -> void:
 	_rebuild()

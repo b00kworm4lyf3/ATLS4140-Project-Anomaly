@@ -28,6 +28,16 @@ func open(item_data: ItemData, view_basis := Basis.IDENTITY) -> void:
 	show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = null) -> void:
+    print("inspecting: ", item_data.resource_path, " curse: ", curse)  # DEBUG
+    _item_data = item_data
+    for child in pivot.get_children():
+        child.queue_free()
+    pivot.basis = view_basis
+    pivot.add_child(item_data.model.instantiate())
+    show()
+    get_tree().paused = true
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close(collect: bool) -> void:
 	hide()

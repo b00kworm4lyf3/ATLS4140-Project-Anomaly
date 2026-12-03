@@ -22,9 +22,8 @@ var _inspect_target: Inspectable = null
 @onready var _camera: Camera3D = %Camera3D
 @onready var _skin: MeshInstance3D = %MeshInstance3D
 @onready var interact_ray: RayCast3D = %InteractRay
-@onready var _eye_cam: Camera3D = %EyeCam
 
-signal inspect_req(item_data: ItemData, view_basis: Basis)
+signal inspect_req(item_data: ItemData, view_basis: Basis, curse: CurseProf)
 
 func _ready() -> void:
 	PlayerManager.player = self
@@ -54,7 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_skin.visible = false
 			target.visible = false
 			var view_basis: Basis = (_camera.global_basis.inverse() * target.global_basis).orthonormalized()
-			inspect_req.emit(target.item_data, view_basis)
+			inspect_req.emit(target.item_data, view_basis, target.curse)
 		
 func _physics_process(delta: float) -> void:
 	_camera_pivot.rotation.x -= _camera_input_direction.y * delta
