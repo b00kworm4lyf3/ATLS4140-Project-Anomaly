@@ -18,8 +18,9 @@ func _ready() -> void:
 		open.call_deferred(test_item)
 	$BackButton.pressed.connect(close.bind(false))
 	$Collect.pressed.connect(close.bind(true))
-
-func open(item_data: ItemData, view_basis := Basis.IDENTITY) -> void:
+	
+func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = null) -> void:
+	print("inspecting: ", item_data.resource_path, " curse: ", curse)  # DEBUG
 	_item_data = item_data
 	for child in pivot.get_children():
 		child.queue_free()
