@@ -8,9 +8,14 @@ class_name Inspectable
 		if is_node_ready():
 			_rebuild()
 
+const CURSE_FX := preload("res://Level/CurseEffects.tscn")
+
 var _model: Node3D
 var _shapes: Array[CollisionShape3D] = []
-var curse: CurseProf = null
+var curse: CurseProf = null:
+	set(value):
+		curse = value
+		_attach_curse_fx()
 
 func _ready() -> void:
 	_rebuild()
@@ -36,3 +41,12 @@ func _rebuild() -> void:
 		shape.transform = global_transform.affine_inverse() * mi.global_transform
 		add_child(shape)
 		_shapes.append(shape)
+	
+	_attach_curse_fx()
+
+func _attach_curse_fx() -> void:
+	if Engine.is_editor_hint() or not curse or not _model:
+		return
+	var fx: CurseEffects = CURSE_FX.instantiate()
+	_model.add_child(fx)
+	fx.apply(curse)

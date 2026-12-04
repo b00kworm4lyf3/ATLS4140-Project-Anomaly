@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dlylxslhp1pvv"]
 
 [ext_resource type="Script" uid="uid://bwhcj60a6spkn" path="res://Scripts/test_main.gd" id="1_wrgne"]
+[ext_resource type="Script" uid="uid://s1q73orlkquf" path="res://Scripts/curse_manager.gd" id="2_wrgne"]
 [ext_resource type="PackedScene" uid="uid://c7ya3jrakmgg2" path="res://Inventory/hot_bar_inventory.tscn" id="3_m1ta1"]
 [ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="4_vb3sm"]
 [ext_resource type="PackedScene" uid="uid://dptsgiip0t76p" path="res://Models/Items/floor.glb" id="5_wb8jr"]
@@ -31,6 +32,9 @@ metadata/_custom_type_script = "uid://c005f7gapg6yy"
 
 [node name="Node3D" type="Node3D" unique_id=1860616680]
 script = ExtResource("1_wrgne")
+
+[node name="CurseManager" type="Node" parent="." unique_id=1866547719]
+script = ExtResource("2_wrgne")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=922785760]
 environment = SubResource("Environment_8tn2x")
@@ -103,4 +107,20 @@ item_data = ExtResource("12_liuh6")
 
 [node name="Inspectable_Vase1" parent="." unique_id=534544373 instance=ExtResource("9_jqscm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.090637, -0.28719532, 5.631132)
+item_data = ExtResource("13_3ug46")
+
+[node name="Inspectable_Gem_fat2" parent="." unique_id=2027318883 instance=ExtResource("9_jqscm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.65202, 4.064343, 0)
+item_data = ExtResource("10_khcye")
+
+[node name="Inspectable_Gem_Sharp2" parent="." unique_id=1654242366 instance=ExtResource("9_jqscm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 29.38134, 5.720354, 12.06128)
+item_data = ExtResource("11_6q25s")
+
+[node name="Inspectable_Coin2" parent="." unique_id=1006988666 instance=ExtResource("9_jqscm")]
+transform = Transform3D(0.04182926, 0.9991247, 0, -0.9991247, 0.04182926, 0, 0, 0, 1, 30.034729, 1.5919724, -9.079134)
+item_data = ExtResource("12_liuh6")
+
+[node name="Inspectable_Vase2" parent="." unique_id=285984664 instance=ExtResource("9_jqscm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.50787, -0.28719532, 5.631132)
 item_data = ExtResource("13_3ug46")
