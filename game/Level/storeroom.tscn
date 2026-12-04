@@ -30,8 +30,9 @@ glow_enabled = true
 fog_enabled = true
 fog_density = 0.03
 
-[node name="Storeroom" type="Node3D" unique_id=2106615296]
+[node name="Storeroom" type="Node3D" unique_id=2106615296 node_paths=PackedStringArray("player")]
 script = ExtResource("1_6cmfq")
+player = NodePath("Player")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=664576047]
 environment = SubResource("Environment_ahyey")
@@ -238,6 +239,7 @@ size = Vector3(1.4, 1.4, 1.4)
 
 [node name="VaultCrateB" type="CSGBox3D" parent="Props" unique_id=38692439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.6, 12.2)
+visible = false
 material_override = ExtResource("3_vtq7t")
 use_collision = true
 size = Vector3(1.2, 1.2, 1.2)
@@ -250,26 +252,23 @@ item_data = ExtResource("10_6cmfq")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
 item_data = ExtResource("10_6cmfq")
 
-[node name="Vase3" parent="Props" unique_id=1116661347 instance=ExtResource("5_xesp1")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
-
 [node name="Vase2" parent="Props" unique_id=1420788163 instance=ExtResource("5_xesp1")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 40.09244, 0.19394255, 3.9969769)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.09244, 0.19394255, 3.9969769)
 
 [node name="Gem_Sharp" parent="Props" unique_id=2075481011 instance=ExtResource("6_q45v0")]
-transform = Transform3D(0.018243838, -0.046552792, 2.0348871e-09, 0, -2.1855695e-09, -0.05, 0.046552792, 0.018243838, -7.9746343e-10, 37.61363, 1.1630841, 2.5250826)
+transform = Transform3D(0.36487675, -0.93105584, 4.0697742e-08, 0, -4.371139e-08, -1, 0.93105584, 0.36487675, -1.5949269e-08, 37.61363, 1.1630841, 2.5250826)
 
 [node name="Gem_Sharp2" parent="Props" unique_id=170292584 instance=ExtResource("6_q45v0")]
-transform = Transform3D(0.045091625, -0.021604288, 9.443534e-10, 0, -2.1855695e-09, -0.05, 0.021604288, 0.045091625, -1.9710178e-09, 37.61363, 1.1630841, 9.497933)
+transform = Transform3D(0.9018325, -0.43208575, 1.8887068e-08, 0, -4.371139e-08, -1, 0.43208575, 0.9018325, -3.9420353e-08, 37.61363, 1.1630841, 9.497933)
 
 [node name="Gem_fat" parent="Props" unique_id=1207489091 instance=ExtResource("7_fwbs1")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 35.274494, 0.45620084, -0.429623)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.274494, 0.45620084, -0.429623)
 
 [node name="Coin" parent="Props" unique_id=1733802825 instance=ExtResource("8_xb1tv")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 27.017994, 0.0891377, 11.393005)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.017994, 0.0891377, 11.393005)
 
 [node name="Coin2" parent="Props" unique_id=104391621 instance=ExtResource("8_xb1tv")]
-transform = Transform3D(0.18793853, 0.06840403, 0, -0.06840403, 0.18793853, 0, 0, 0, 0.2, 27.254221, 0.122004956, 11.448944)
+transform = Transform3D(0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0, 1, 27.254221, 0.122004956, 11.448944)
 
 [node name="Staue" parent="Props" unique_id=246588807 instance=ExtResource("7_pf1wf")]
 transform = Transform3D(2.48, 0, 0, 0, 2.48, 0, 0, 0, 2.48, 30.904598, 0.052785978, -0.5235441)
