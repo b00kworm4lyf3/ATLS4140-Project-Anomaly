@@ -13,6 +13,9 @@ extends CharacterBody3D
 @export var inventory_data: InventoryData
 @export var tool_data: InventoryDataTool
 
+enum Tool{NEITHER, FLASHLIGHT, GEIGER} 
+
+var current_tool: Tool = Tool.NEITHER
 var _camera_input_direction := Vector2.ZERO
 var _last_movement_direction := Vector3.BACK
 var _gravity := -30.0
@@ -23,10 +26,12 @@ var _inspect_target: Inspectable = null
 @onready var _skin: Node3D = %Player
 @onready var interact_ray: RayCast3D = %InteractRay
 @onready var _anim: AnimationPlayer = _skin.find_child("AnimationPlayer", true, false)
+@onready var _flashlight: SpotLight3D = %SpotLight3D
 signal inspect_req(item_data: ItemData, view_basis: Basis, curse: CurseProf)
 
 func _ready() -> void:
 	PlayerManager.player = self
+	_apply()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	interact_ray.add_exception(self)
 	
@@ -58,6 +63,33 @@ func _unhandled_input(event: InputEvent) -> void:
 			target.visible = false
 			var view_basis: Basis = (_camera.global_basis.inverse() * target.global_basis).orthonormalized()
 			inspect_req.emit(target.item_data, view_basis, target.curse)
+			
+func toggle_flashlight() -> void:
+	if(current_tool == Tool.FLASHLIGHT):
+		current_tool = Tool.NEITHER
+	else:
+		current_tool = Tool.FLASHLIGHT
+	_apply()
+	
+func toggle_geiger_counter() -> void:
+	if(current_tool == Tool.GEIGER):
+		current_tool = Tool.NEITHER
+	else:
+		current_tool = Tool.GEIGER
+	_apply()
+	
+func _apply() -> void:
+	match(current_tool):
+		Tool.FLASHLIGHT:
+			PlayerManager.current_tool_name = "flashlight"
+		Tool.GEIGER:
+			PlayerManager.current_tool_name = "geiger"
+		_:
+			PlayerManager.current_tool_name = ""
+			
+	PlayerManager.tool_changed.emit("flashlight", current_tool == Tool.FLASHLIGHT)
+	PlayerManager.tool_changed.emit("geiger", current_tool == Tool.GEIGER)
+	_flashlight.visible = current_tool == Tool.FLASHLIGHT
 		
 func _physics_process(delta: float) -> void:
 	_camera_pivot.rotation.x -= _camera_input_direction.y * delta
@@ -99,19 +131,6 @@ func _physics_process(delta: float) -> void:
 func _play_anim(anim_name: StringName) -> void:
 	if _anim.current_animation != anim_name:
 		_anim.play(anim_name, 0.2)
-		
-		#if is_starting_jump:
-			#_skin.jump()
-		#elif not is_on_floor() and velocity.y < 0:
-			#_skin.fall()
-		#elif is_on_floor():
-			#var ground_speed := velocity.length()
-			#if ground_speed > 0.0:
-				#_skin.move()
-			#else:
-				#_skin.idle()
-		
-		
 
 func get_drop_position() -> Vector3:
 	var direction = -_camera_pivot.global_transform.basis.z

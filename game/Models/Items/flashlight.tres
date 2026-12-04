@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FlashLight" format=3 uid="uid://drwl6ncsghoq"]
+
+[ext_resource type="Script" uid="uid://d1xb2cmdi3d1i" path="res://Scripts/flashlight.gd" id="1_tyxbl"]
+[ext_resource type="Texture2D" uid="uid://c0r0osucmwx3v" path="res://Models/Items/icons/flashlight.png" id="2_4ek7p"]
+
+[resource]
+script = ExtResource("1_tyxbl")
+name = "Flashlight"
+texture = ExtResource("2_4ek7p")
+metadata/_custom_type_script = "uid://d1xb2cmdi3d1i"

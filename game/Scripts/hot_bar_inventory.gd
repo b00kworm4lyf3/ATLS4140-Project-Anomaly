@@ -10,6 +10,7 @@ signal slot_selected_name(item_name: String)
 @export var start_index: int = 0
 @export var end_index: int = 5
 @export var selection_keys: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]
+@export var is_tool_slot: bool
 @export var vertical : bool
 
 var selected_index: int = 0
@@ -26,6 +27,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		
 	var key_position = selection_keys.find(event.keycode)
 	if key_position != -1 and key_position < end_index - start_index:
+		if  is_tool_slot:
+			hot_bar_use.emit(start_index + key_position)
 		select_slot(key_position)
 	
 func select_slot(local_index: int) -> void:
@@ -60,4 +63,5 @@ func populate_hot_bar(inventory_data: InventoryData) -> void:
 func update_slot_selected() -> void:
 	var slots = box_container.get_children()
 	for i in range(slots.size()):
-		slots[i].set_highlighted(i == selected_index)
+		if(!is_tool_slot):
+			slots[i].set_highlighted(i == selected_index)
