@@ -32,7 +32,7 @@ func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = 
 	if curse:
 		var fx: CurseEffects = CURSE_FX.instantiate()
 		model.add_child(fx)
-		fx.apply(curse)
+		fx.apply(curse, true)
 	show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

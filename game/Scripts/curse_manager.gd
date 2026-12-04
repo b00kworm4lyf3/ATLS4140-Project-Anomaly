@@ -8,23 +8,27 @@ class_name CurseMan
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
-    _roll_cursed.call_deferred()
+	_roll_cursed.call_deferred()
 
 func _roll_cursed() -> void:
-    if debug_seed != 0:
-        rng.seed = debug_seed
-    else:
-        rng.randomize()
+	if debug_seed != 0:
+		rng.seed = debug_seed
+	else:
+		rng.randomize()
 
-    var pool: Array[Inspectable] = []
-    for node in get_parent().find_children("*", "StaticBody3D", true, false):
-        if node is Inspectable:
-            pool.append(node)
+	var pool: Array[Inspectable] = []
+	for node in get_parent().find_children("*", "", true, false):
+		if node is Inspectable:
+			pool.append(node)
 
-    var count := clampi(roundi(pool.size() * cursed_ratio), min_cursed,  pool.size())
-    print("CurseManager: cursing %d of %d items (seed %d)" %  [count, pool.size(), rng.seed]) #DEBUG
+	if pool.is_empty():
+		push_warning("CurseManager: no inspectables found")
+		return
 
-    for i in count:
-        var item: Inspectable = pool.pop_at(rng.randi_range(0, pool.size()-1))
-        item.curse = CurseProf.roll(rng)
-        print(" ", item.name, ", ", item.curse)
+	var count := clampi(roundi(pool.size() * cursed_ratio), min_cursed,  pool.size())
+	print("CurseManager: cursing %d of %d items (seed %d)" %  [count, pool.size(), rng.seed]) #DEBUG
+
+	for i in count:
+		var item: Inspectable = pool.pop_at(rng.randi_range(0, pool.size()-1))
+		item.curse = CurseProf.roll(rng)
+		print(" ", item.name, ", ", item.curse)
