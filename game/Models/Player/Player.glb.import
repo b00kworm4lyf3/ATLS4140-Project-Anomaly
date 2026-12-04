@@ -2099,7 +2099,7 @@ _subresources={
 },
 "Walk": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Models/Player/Walk.res",
+"save_to_file/fallback_path": "res://Models/Player/Player_states/Walk.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://qw3vpghcy7fu",
 "settings/loop_mode": 0,
