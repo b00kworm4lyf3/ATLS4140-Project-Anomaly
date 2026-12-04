@@ -57,6 +57,9 @@ func _process(delta: float) -> void:
 	_click_amt = move_toward(_click_amt, 1.0 if detected else 0.0, delta/click_fade)
 	click.volume_db = linear_to_db(maxf(_click_amt, 0.001))
 
+	# if _in_overlay:
+	# 	print("overlay fx: tool=", tool, " glows=", _prof.glows, " lit=", lit, " amt=", _glow_amt)  # DEBUG
+
 func _flashlight_hits() -> bool:
 	if _in_overlay:
 		return true
