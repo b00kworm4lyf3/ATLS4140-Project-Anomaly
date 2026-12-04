@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://o84pre02xrtv"]
+
+[ext_resource type="ArrayMesh" uid="uid://bq5fefstsou0k" path="res://Models/Items/meshes/sharp_gem.tres" id="1_1w4pq"]
+
+[node name="Gem_Sharp" type="Node3D" unique_id=1328560262]
+
+[node name="gem_2" type="MeshInstance3D" parent="." unique_id=1394080511]
+mesh = ExtResource("1_1w4pq")
