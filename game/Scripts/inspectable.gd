@@ -1,5 +1,5 @@
 @tool
-extends StaticBody3D
+extends RigidBody3D
 class_name Inspectable
 
 @export var item_data: ItemData:
