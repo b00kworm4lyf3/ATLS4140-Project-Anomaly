@@ -18,7 +18,7 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Player" unique_id=1243112358]
 unique_name_in_owner = true
-transform = Transform3D(3.333333, -1.5084453e-07, 5.629594e-07, 0, 3.2197526, 0.86273015, -5.828185e-07, -0.86273015, 3.2197523, 1.7646518e-22, 4.6666656, -2.4267495e-08)
+transform = Transform3D(-3.328293, 0.08297519, -0.1633698, 0.08915543, 3.3297896, -0.12514828, 0.16008088, -0.12932864, -3.3269742, 1.7646516e-22, 4.6666656, -0.29837567)
 light_energy = 5.0
 light_indirect_energy = 2.0
 light_volumetric_fog_energy = 3.0
