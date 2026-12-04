@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c7cup8dgexdpr" path="res://Scripts/main.gd" id="1_c4vo5"]
 [ext_resource type="PackedScene" uid="uid://dptsgiip0t76p" path="res://Models/Items/floor.glb" id="1_njov2"]
 [ext_resource type="PackedScene" uid="uid://bqsiydljq2bsj" path="res://Models/Player/character_body_3d.tscn" id="2_njov2"]
+[ext_resource type="Script" uid="uid://s1q73orlkquf" path="res://Scripts/curse_manager.gd" id="2_rdfvj"]
 [ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="3_cqdos"]
 [ext_resource type="PackedScene" uid="uid://c7ya3jrakmgg2" path="res://Inventory/hot_bar_inventory.tscn" id="4_r6p7k"]
 [ext_resource type="Script" uid="uid://c005f7gapg6yy" path="res://Scripts/inventory_data.gd" id="6_r6p7k"]
@@ -50,6 +51,9 @@ metadata/_custom_type_script = "uid://canj6bd6ah6tu"
 
 [node name="Node3D" type="Node3D" unique_id=1860616680]
 script = ExtResource("1_c4vo5")
+
+[node name="CurseManager" type="Node" parent="." unique_id=842537014]
+script = ExtResource("2_rdfvj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=922785760]
 environment = SubResource("Environment_8tn2x")

@@ -40,4 +40,5 @@ target_position = Vector3(0, 0, -15)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot/SpringArm3D/Camera3D" unique_id=1243112358]
 unique_name_in_owner = true
-visible = false
+transform = Transform3D(1, 6.0057685e-15, -1.287941e-14, -6.0057677e-15, 0.99999994, 0, 1.2879409e-14, 0, 0.99999994, 0, -2.3841858e-07, -1.1920929e-07)
+light_energy = 16.0

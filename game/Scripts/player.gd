@@ -146,6 +146,7 @@ func end_inspect(item_data: ItemData, item_collected: bool) -> void:
 	elif item_collected:
 		var slot_to_be_placed: SlotData = SlotData.new()
 		slot_to_be_placed.item_data = item_data
+		slot_to_be_placed.curse = _inspect_target.curse
 		if inventory_data.pick_up_slot_data(slot_to_be_placed):
 			_inspect_target.queue_free()
 		else:
@@ -156,3 +157,6 @@ func end_inspect(item_data: ItemData, item_collected: bool) -> void:
 
 func get_aim() -> Transform3D:
 	return _camera.global_transform
+
+func get_flashlight() -> SpotLight3D:
+	return _flashlight
