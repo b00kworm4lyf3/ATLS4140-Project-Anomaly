@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://1kmo6aawqm3j"]
+
+[ext_resource type="Script" uid="uid://bm568eh4bt2r5" path="res://Scripts/start.gd" id="1_ch5yu"]
+
+[node name="Start" type="Control" unique_id=964593093]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ch5yu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=793582863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7183504, 0.6393376, 0.41729978, 0.52156866)
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=775022571]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="Title" type="Label" parent="Menu" unique_id=1451040520]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9999997, 0.9643956, 0.69723064, 1)
+theme_override_font_sizes/font_size = 40
+text = "Project Anomaly"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="Menu" unique_id=429428426]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Start Exploring"
