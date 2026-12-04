@@ -15,3 +15,7 @@ You are hired to find cursed items in the store rooms of a museum, they have a l
 While inspecting items, you discover that you can activate the curses on the items you identify for removal, some of them will even help you find other cursed items! But others will harm your hunt, are you brave enough to take the gamble? The items are only usable for a short amount of time, so make your decision quickly. Use the items and lose their cash value or take the cash and lose out on satisfying your curiosity.
 
 We are building this in [Godot 4.7](https://godotengine.org/)
+
+## Asset Attributes
+
+Geiger counter sound by <a href="https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=54372">freesound_community</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=54372">Pixabay</a>
