@@ -21,30 +21,21 @@ func _ready() -> void:
 	$BackButton.pressed.connect(close.bind(false))
 	$Collect.pressed.connect(close.bind(true))
 
-func open(item_data: ItemData, view_basis := Basis.IDENTITY) -> void:
+func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = null) -> void:
+	print("inspecting: ", item_data.resource_path, " curse: ", curse)  # DEBUG
 	_item_data = item_data
 	for child in pivot.get_children():
 		child.queue_free()
 	pivot.basis = view_basis
-	pivot.add_child(item_data.model.instantiate())
+	var model := item_data.model.instantiate()
+	pivot.add_child(model)
+	if curse:
+		var fx: CurseEffects = CURSE_FX.instantiate()
+		model.add_child(fx)
+		fx.apply(curse)
 	show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = null) -> void:
-    print("inspecting: ", item_data.resource_path, " curse: ", curse)  # DEBUG
-    _item_data = item_data
-    for child in pivot.get_children():
-        child.queue_free()
-    pivot.basis = view_basis
-    var model := item_data.model.instantiate()
-    pivot.add_child(model)
-    if curse:
-        var fx: CurseEffects = CURSE_FX.instantiate()
-        model.add_child(fx)
-        fx.apply(curse)
-    show()
-    get_tree().paused = true
-    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close(collect: bool) -> void:
 	hide()

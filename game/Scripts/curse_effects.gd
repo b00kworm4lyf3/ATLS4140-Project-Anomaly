@@ -12,3 +12,6 @@ func apply(p: CurseProf) -> void:
 		click.play()
 	else:
 		click.stop()
+
+func _on_tool_change(_tool: StringName, _active: bool) -> void:
+	pass
