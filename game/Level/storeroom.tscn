@@ -381,15 +381,19 @@ use_collision = true
 size = Vector3(1.2, 1.2, 1.2)
 
 [node name="inspectable_vase1" parent="Props" unique_id=1959001064 instance=ExtResource("9_8rc8y")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 27.136919, 0.19394255, 3.9969769)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 29.651182, 1.116522, 2.4539819)
 item_data = ExtResource("10_6cmfq")
 
 [node name="inspectable_v3" parent="Props" unique_id=453348164 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
 item_data = ExtResource("10_6cmfq")
 
+[node name="inspectable_v4" parent="Props" unique_id=937613905 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 3.7737675, 0.058545828, 5.0084352)
+item_data = ExtResource("10_6cmfq")
+
 [node name="inspectable_vase2" parent="Props" unique_id=770417721 instance=ExtResource("9_8rc8y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.09244, 0.19394255, 3.9969769)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.09244, 0.19394255, -0.40057755)
 item_data = ExtResource("10_6cmfq")
 
 [node name="inspectable_gem_sharp" parent="Props" unique_id=1453324422 instance=ExtResource("9_8rc8y")]
@@ -400,13 +404,44 @@ item_data = ExtResource("14_ucnbe")
 transform = Transform3D(0.9018325, -0.43208575, 1.8887068e-08, 0, -4.371139e-08, -1, 0.43208575, 0.9018325, -3.9420353e-08, 37.61363, 1.1630841, 9.497933)
 item_data = ExtResource("14_ucnbe")
 
+[node name="inspectable_gem_sharp_3" parent="Props" unique_id=1886958480 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(0.9018325, -0.43208575, 1.8887068e-08, 0, -4.371139e-08, -1, 0.43208575, 0.9018325, -3.9420353e-08, 33.436195, 1.5007064, 6.8309503)
+item_data = ExtResource("14_ucnbe")
+
 [node name="Inspectable_gem_fat" parent="Props" unique_id=1195880169 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.274494, 0.45620084, -0.429623)
+item_data = ExtResource("12_pf1wf")
+
+[node name="Inspectable_gem_fat2" parent="Props" unique_id=948824959 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.38262, 1.0879948, 3.856341)
 item_data = ExtResource("12_pf1wf")
 
 [node name="Inspectable_coin" parent="Props" unique_id=1700608974 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.017994, 0.0891377, 11.393005)
 item_data = ExtResource("13_ucnbe")
+
+[node name="Inspectable_coin4" parent="Props" unique_id=1852674438 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.602303, 1.450226, 5.5904627)
+item_data = ExtResource("13_ucnbe")
+
+[node name="Inspectable_coin5" parent="Props" unique_id=869061349 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.602303, 1.450226, 6.0953293)
+item_data = ExtResource("13_ucnbe")
+
+[node name="Inspectable_coin6" parent="Props" unique_id=1604978659 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(0.9310557, -0.36487675, 0, 0.36487675, 0.9310557, 0, 0, 0, 1, 33.44156, 1.5469154, 5.8659253)
+item_data = ExtResource("13_ucnbe")
+
+[node name="Inspectable_coin2" parent="Props" unique_id=855240317 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.013826, 0.0891377, 10.912144)
+item_data = ExtResource("13_ucnbe")
+
+[node name="Inspectable_coin3" parent="Props" unique_id=551364102 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(0.97384477, 0.22721447, 0, -0.22721447, 0.97384477, 0, 0, 0, 1, 15.323728, 0.0891377, 10.912144)
+item_data = ExtResource("13_ucnbe")
+
+[node name="Inspectable_gem_fat_2" parent="Props" unique_id=2052585967 instance=ExtResource("9_8rc8y")]
+item_data = ExtResource("12_pf1wf")
 
 [node name="Inspectable_coin_2" parent="Props" unique_id=876481262 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0, 1, 27.254221, 0.122004956, 11.448944)
