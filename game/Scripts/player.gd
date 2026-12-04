@@ -22,13 +22,17 @@ var _inspect_target: Inspectable = null
 @onready var _camera: Camera3D = %Camera3D
 @onready var _skin: Node3D = %Player
 @onready var interact_ray: RayCast3D = %InteractRay
-
+@onready var _anim: AnimationPlayer = _skin.find_child("AnimationPlayer", true, false)
 signal inspect_req(item_data: ItemData, view_basis: Basis, curse: CurseProf)
 
 func _ready() -> void:
 	PlayerManager.player = self
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	interact_ray.add_exception(self)
+	
+	print(_anim.get_animation_list())  # use the exact names it prints
+	_anim.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+	_anim.get_animation("Walk").loop_mode = Animation.LOOP_LINEAR
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("left_click"):
@@ -85,6 +89,16 @@ func _physics_process(delta: float) -> void:
 		_last_movement_direction = move_direction
 		var target_angle := Vector3.FORWARD.signed_angle_to(_last_movement_direction, Vector3.UP)
 		_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
+
+	var ground_speed := Vector2(velocity.x, velocity.z).length()
+	if ground_speed > 0.5:
+		_play_anim("Walk")
+	else:
+		_play_anim("Idle")
+
+func _play_anim(anim_name: StringName) -> void:
+	if _anim.current_animation != anim_name:
+		_anim.play(anim_name, 0.2)
 		
 		#if is_starting_jump:
 			#_skin.jump()
@@ -96,6 +110,8 @@ func _physics_process(delta: float) -> void:
 				#_skin.move()
 			#else:
 				#_skin.idle()
+		
+		
 
 func get_drop_position() -> Vector3:
 	var direction = -_camera_pivot.global_transform.basis.z
