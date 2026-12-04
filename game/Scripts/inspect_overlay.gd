@@ -6,6 +6,8 @@ signal exit(item_data: ItemData, collect: bool)
 @export var rot_speed := 2.0
 @export var test_item: ItemData
 
+const CURSE_FX := preload("res://Level/CurseEffects.tscn")
+
 @onready var pivot: Node3D = %itemPivot
 
 var _item_data: ItemData
@@ -24,7 +26,12 @@ func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = 
     for child in pivot.get_children():
         child.queue_free()
     pivot.basis = view_basis
-    pivot.add_child(item_data.model.instantiate())
+    var model := item_data.model.instantiate()
+    pivot.add_child(model)
+    if curse:
+        var fx: CurseEffects = CURSE_FX.instantiate()
+        model.add_child(fx)
+        fx.apply(curse)
     show()
     get_tree().paused = true
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

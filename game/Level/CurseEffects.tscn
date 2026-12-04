@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cwp8amky3wh4u"]
+
+[ext_resource type="Script" uid="uid://cokuwlftqbwcs" path="res://Scripts/curse_effects.gd" id="1_cny85"]
+[ext_resource type="AudioStream" uid="uid://d0j73rkn0jsew" path="res://sounds/freesound_community-geiger-2-54372.mp3" id="2_1iyo7"]
+
+[node name="CurseEffects" type="Node3D" unique_id=1227475872]
+script = ExtResource("1_cny85")
+
+[node name="Glow" type="OmniLight3D" parent="." unique_id=35160652]
+light_color = Color(1, 0, 1, 1)
+light_energy = 16.0
+
+[node name="GeigerClick" type="AudioStreamPlayer3D" parent="." unique_id=936011854]
+stream = ExtResource("2_1iyo7")
+max_distance = 25.0
+bus = &"sound effects"
