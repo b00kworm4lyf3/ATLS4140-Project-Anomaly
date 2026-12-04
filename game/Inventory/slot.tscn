@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dfm6t2j7pf51w" path="res://Scripts/slot.gd" id="1_gwimm"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tx3ma"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="Slot" type="PanelContainer" unique_id=1413945710]
 custom_minimum_size = Vector2(64, 64)
 offset_right = 40.0
@@ -19,13 +31,10 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 expand_mode = 1
 
-[node name="QuantityLabel" type="Label" parent="." unique_id=1629565017]
+[node name="Highlight" type="Panel" parent="." unique_id=1768757649]
 visible = false
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-text = "1"
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tx3ma")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

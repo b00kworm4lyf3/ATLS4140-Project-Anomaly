@@ -20,7 +20,7 @@ var _inspect_target: Inspectable = null
 
 @onready var _camera_pivot: Node3D = %CameraPivot
 @onready var _camera: Camera3D = %Camera3D
-@onready var _skin: MeshInstance3D = %MeshInstance3D
+@onready var _skin: Node3D = %Player
 @onready var interact_ray: RayCast3D = %InteractRay
 
 signal inspect_req(item_data: ItemData, view_basis: Basis, curse: CurseProf)
@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
 func get_drop_position() -> Vector3:
 	var direction = -_camera_pivot.global_transform.basis.z
 	direction.y = 0.0
-	return global_position + Vector3.UP + direction.normalized() * 6.0
+	return global_position + Vector3.UP + direction.normalized() * 3.0
 
 func end_inspect(item_data: ItemData, item_collected: bool) -> void:
 	_skin.visible = true
