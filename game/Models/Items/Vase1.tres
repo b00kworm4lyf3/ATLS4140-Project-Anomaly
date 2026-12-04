@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("2_x7tmc")
 name = "Vase1"
+description = "A hand-painted vase, the glaze is cracked."
 texture = ExtResource("3_8wlc6")
 model = ExtResource("1_8wlc6")
 metadata/_custom_type_script = "uid://d4fqbspmqe5wo"

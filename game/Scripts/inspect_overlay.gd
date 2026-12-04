@@ -9,6 +9,8 @@ signal exit(item_data: ItemData, collect: bool)
 const CURSE_FX := preload("res://Level/CurseEffects.tscn")
 
 @onready var pivot: Node3D = %itemPivot
+@onready var name_lbl: Label = $Name
+@onready var desc_lbl: Label = $Description
 
 var _item_data: ItemData
 var _dragging := false
@@ -24,6 +26,8 @@ func _ready() -> void:
 func open(item_data: ItemData, view_basis := Basis.IDENTITY, curse: CurseProf = null) -> void:
 	print("inspecting: ", item_data.resource_path, " curse: ", curse)  # DEBUG
 	_item_data = item_data
+	name_lbl.text = item_data.name
+	desc_lbl.text = item_data.description
 	for child in pivot.get_children():
 		child.queue_free()
 	pivot.basis = view_basis
