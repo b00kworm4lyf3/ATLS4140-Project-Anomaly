@@ -118,3 +118,6 @@ func end_inspect(item_data: ItemData, item_collected: bool) -> void:
 	else:
 		_inspect_target.visible = true
 	_inspect_target = null
+
+func get_aim() -> Transform3D:
+	return _camera.global_transform

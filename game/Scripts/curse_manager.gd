@@ -21,9 +21,9 @@ func _roll_cursed() -> void:
 		if node is Inspectable:
 			pool.append(node)
 
-    if pool.is_empty():
-        push_warning("CurseManager: no inspectables found")
-        return
+	if pool.is_empty():
+		push_warning("CurseManager: no inspectables found")
+		return
 
 	var count := clampi(roundi(pool.size() * cursed_ratio), min_cursed,  pool.size())
 	print("CurseManager: cursing %d of %d items (seed %d)" %  [count, pool.size(), rng.seed]) #DEBUG
