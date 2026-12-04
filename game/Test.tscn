@@ -75,6 +75,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("8_vwb7u")
+metadata/_edit_use_anchors_ = true
 
 [node name="ItemHotBar" parent="UI/InventoryInterface" unique_id=627502386 instance=ExtResource("4_r6p7k")]
 layout_mode = 1
@@ -89,6 +90,7 @@ offset_right = 176.0
 offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="ToolHotBar" parent="UI/InventoryInterface" unique_id=475851420 instance=ExtResource("4_r6p7k")]
 layout_mode = 1
@@ -107,6 +109,7 @@ end_index = 2
 selection_keys = Array[int]([74, 75])
 is_tool_slot = true
 vertical = true
+metadata/_edit_use_anchors_ = true
 
 [node name="ItemOrToolName" type="Label" parent="UI" unique_id=1668428341]
 visible = false
@@ -126,7 +129,7 @@ visible = false
 [node name="floor" parent="." unique_id=1441279124 instance=ExtResource("1_njov2")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -3.1014223, 0)
 
-[node name="CharacterBody3D" parent="." unique_id=1724800339 instance=ExtResource("2_njov2")]
+[node name="Player" parent="." unique_id=1724800339 instance=ExtResource("2_njov2")]
 inventory_data = SubResource("Resource_vwb7u")
 tool_data = SubResource("Resource_h1raf")
 

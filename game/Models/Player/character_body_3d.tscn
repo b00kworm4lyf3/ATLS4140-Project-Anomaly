@@ -16,6 +16,17 @@ script = ExtResource("1_g7vea")
 unique_name_in_owner = true
 transform = Transform3D(-0.3, 0, -2.6226834e-08, 0, 0.3, 0, 2.6226834e-08, 0, -0.3, 0, 0, 0)
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Player" unique_id=1243112358]
+unique_name_in_owner = true
+transform = Transform3D(-1, 2.262668e-08, -8.444392e-08, 0, 0.9659258, 0.25881904, 8.742278e-08, 0.25881904, -0.9659258, -2.1215319e-15, 4.6666656, 2.4267495e-08)
+light_energy = 5.0
+light_indirect_energy = 2.0
+light_volumetric_fog_energy = 3.0
+light_size = 0.5
+shadow_enabled = true
+spot_range = 10.0
+spot_angle = 20.0
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=679228625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0437683, 0)
 shape = SubResource("CapsuleShape3D_a313c")
@@ -37,8 +48,3 @@ current = true
 [node name="InteractRay" type="RayCast3D" parent="CameraPivot/SpringArm3D/Camera3D" unique_id=1630874804]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -15)
-
-[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot/SpringArm3D/Camera3D" unique_id=1243112358]
-unique_name_in_owner = true
-transform = Transform3D(1, 6.0057685e-15, -1.287941e-14, -6.0057677e-15, 0.99999994, 0, 1.2879409e-14, 0, 0.99999994, 0, -2.3841858e-07, -1.1920929e-07)
-light_energy = 16.0

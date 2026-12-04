@@ -2,7 +2,7 @@ extends Node3D
 
 const InspectableScene = preload("res://inspectable.tscn")
 
-@onready var player: CharacterBody3D = $CharacterBody3D
+@onready var player: CharacterBody3D = $Player
 @onready var item_inventory: HotBar = $UI/InventoryInterface/ItemHotBar
 @onready var tool_inventory: HotBar = $UI/InventoryInterface/ToolHotBar
 @onready var inspect_overlay: CanvasLayer = $inspectOverlay

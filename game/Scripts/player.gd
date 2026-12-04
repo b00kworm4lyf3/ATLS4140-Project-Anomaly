@@ -156,7 +156,7 @@ func end_inspect(item_data: ItemData, item_collected: bool) -> void:
 	_inspect_target = null
 
 func get_aim() -> Transform3D:
-	return _camera.global_transform
+	return _flashlight.global_transform
 
 func get_flashlight() -> SpotLight3D:
 	return _flashlight

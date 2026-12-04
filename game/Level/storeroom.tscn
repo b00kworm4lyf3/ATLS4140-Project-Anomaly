@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://dvkyrx60i17ek"]
 
 [ext_resource type="PackedScene" uid="uid://bqsiydljq2bsj" path="res://Models/Player/character_body_3d.tscn" id="1_1eo4h"]
-[ext_resource type="Script" uid="uid://bwhcj60a6spkn" path="res://Scripts/test_main.gd" id="1_6cmfq"]
-[ext_resource type="PackedScene" uid="uid://bvok0wp8d747h" path="res://Inventory/slot.tscn" id="1_fwbs1"]
 [ext_resource type="Material" uid="uid://b85leb1f53x5p" path="res://Materials/brick_wall.tres" id="1_ugsol"]
+[ext_resource type="Script" uid="uid://c7cup8dgexdpr" path="res://Scripts/main.gd" id="1_xqrtb"]
 [ext_resource type="Material" uid="uid://bnmpe5qpagkcu" path="res://Materials/stone_floor.tres" id="2_1csyy"]
 [ext_resource type="Script" uid="uid://cbtbi1phib0f" path="res://Scripts/flicker_light.gd" id="2_6leve"]
 [ext_resource type="Script" uid="uid://s1q73orlkquf" path="res://Scripts/curse_manager.gd" id="2_pf1wf"]
-[ext_resource type="PackedScene" uid="uid://b3qccd0jpwe78" path="res://Inventory/inventory.tscn" id="2_xb1tv"]
+[ext_resource type="Script" uid="uid://d2f1hl4al2d5d" path="res://Scripts/inventory_interface.gd" id="3_puvs6"]
 [ext_resource type="Material" uid="uid://c0alqavwl1vpa" path="res://Materials/wood_floor.tres" id="3_vtq7t"]
 [ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="3_xb1tv"]
 [ext_resource type="Material" uid="uid://cljii48nh02s5" path="res://Models/textures/wood_floor.tres" id="4_bb0dm"]
+[ext_resource type="PackedScene" uid="uid://c7ya3jrakmgg2" path="res://Inventory/hot_bar_inventory.tscn" id="4_hbhlr"]
 [ext_resource type="PackedScene" uid="uid://dxdci3g86rww8" path="res://Models/Scene/Staue.glb" id="7_pf1wf"]
 [ext_resource type="PackedScene" uid="uid://cpew4bp711qnr" path="res://Models/Items/spear.glb" id="7_puvs6"]
 [ext_resource type="PackedScene" uid="uid://rnxo4in370gt" path="res://inspectable.tscn" id="9_8rc8y"]
@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://c005f7gapg6yy" path="res://Scripts/inventory_data.gd" id="17_hbhlr"]
 [ext_resource type="Script" uid="uid://crewve37xqu44" path="res://Scripts/slot_data.gd" id="18_xqrtb"]
 [ext_resource type="Script" uid="uid://canj6bd6ah6tu" path="res://Scripts/inventory_data_tool.gd" id="19_6f3ao"]
+[ext_resource type="Resource" uid="uid://drwl6ncsghoq" path="res://Models/Items/flashlight.tres" id="21_8nmqm"]
+[ext_resource type="Resource" uid="uid://dql2423hdi84m" path="res://Models/Items/geiger_counter.tres" id="22_v68ma"]
 
 [sub_resource type="Environment" id="Environment_ahyey"]
 background_mode = 1
@@ -38,13 +40,23 @@ script = ExtResource("17_hbhlr")
 slot_datas = Array[ExtResource("18_xqrtb")]([null, null, null, null, null, null, null])
 metadata/_custom_type_script = "uid://c005f7gapg6yy"
 
-[sub_resource type="Resource" id="Resource_hbhlr"]
+[sub_resource type="Resource" id="Resource_w1rhy"]
+script = ExtResource("18_xqrtb")
+item_data = ExtResource("21_8nmqm")
+metadata/_custom_type_script = "uid://crewve37xqu44"
+
+[sub_resource type="Resource" id="Resource_pfs4k"]
+script = ExtResource("18_xqrtb")
+item_data = ExtResource("22_v68ma")
+metadata/_custom_type_script = "uid://crewve37xqu44"
+
+[sub_resource type="Resource" id="Resource_xo2gi"]
 script = ExtResource("19_6f3ao")
+slot_datas = Array[ExtResource("18_xqrtb")]([SubResource("Resource_w1rhy"), SubResource("Resource_pfs4k")])
 metadata/_custom_type_script = "uid://canj6bd6ah6tu"
 
-[node name="Storeroom" type="Node3D" unique_id=2106615296 node_paths=PackedStringArray("player")]
-script = ExtResource("1_6cmfq")
-player = NodePath("Player")
+[node name="Storeroom" type="Node3D" unique_id=2106615296]
+script = ExtResource("1_xqrtb")
 
 [node name="CurseManager" type="Node" parent="." unique_id=864293769]
 script = ExtResource("2_pf1wf")
@@ -52,15 +64,66 @@ script = ExtResource("2_pf1wf")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=664576047]
 environment = SubResource("Environment_ahyey")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=190520388]
+[node name="UI" type="CanvasLayer" parent="." unique_id=988384397]
 process_mode = 3
 layer = 2
 
-[node name="Slot" parent="UI" unique_id=1413945710 instance=ExtResource("1_fwbs1")]
-offset_right = 64.0
-offset_bottom = 64.0
+[node name="InventoryInterface" type="Control" parent="UI" unique_id=2032682668]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_puvs6")
+metadata/_edit_use_anchors_ = true
 
-[node name="Inventory" parent="UI" unique_id=1669501681 instance=ExtResource("2_xb1tv")]
+[node name="ItemHotBar" parent="UI/InventoryInterface" unique_id=627502386 instance=ExtResource("4_hbhlr")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -98.0
+offset_right = 176.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ToolHotBar" parent="UI/InventoryInterface" unique_id=1342111929 instance=ExtResource("4_hbhlr")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -40.0
+offset_right = -26.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+end_index = 2
+selection_keys = Array[int]([74, 75])
+is_tool_slot = true
+vertical = true
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemOrToolName" type="Label" parent="UI" unique_id=1106197659]
+visible = false
+offset_left = 564.0
+offset_top = 519.0
+offset_right = 604.0
+offset_bottom = 542.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="UI" unique_id=2003340325]
+one_shot = true
 
 [node name="inspectOverlay" parent="." unique_id=868785865 instance=ExtResource("3_xb1tv")]
 visible = false
@@ -318,7 +381,7 @@ transform = Transform3D(0.024193548, 0, 0, 0, 0.024193548, 0, 0, 0, 0.024193548,
 [node name="Player" parent="." unique_id=1724800339 instance=ExtResource("1_1eo4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 15.5)
 inventory_data = SubResource("Resource_puvs6")
-tool_data = SubResource("Resource_hbhlr")
+tool_data = SubResource("Resource_xo2gi")
 
 [node name="DebugFlashlight" type="SpotLight3D" parent="Player/CameraPivot/SpringArm3D/Camera3D" parent_id_path=PackedInt32Array(1724800339, 1445311647) index="0" unique_id=1047123360]
 light_energy = 2.0
