@@ -7,7 +7,6 @@
 [ext_resource type="Material" uid="uid://bnmpe5qpagkcu" path="res://Materials/stone_floor.tres" id="2_1csyy"]
 [ext_resource type="Script" uid="uid://cbtbi1phib0f" path="res://Scripts/flicker_light.gd" id="2_6leve"]
 [ext_resource type="Script" uid="uid://s1q73orlkquf" path="res://Scripts/curse_manager.gd" id="2_pf1wf"]
-[ext_resource type="Script" uid="uid://dg6cbtfl53vy1" path="res://Scripts/debug_tools.gd" id="2_ucnbe"]
 [ext_resource type="PackedScene" uid="uid://b3qccd0jpwe78" path="res://Inventory/inventory.tscn" id="2_xb1tv"]
 [ext_resource type="Material" uid="uid://c0alqavwl1vpa" path="res://Materials/wood_floor.tres" id="3_vtq7t"]
 [ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="3_xb1tv"]
@@ -46,9 +45,6 @@ metadata/_custom_type_script = "uid://canj6bd6ah6tu"
 [node name="Storeroom" type="Node3D" unique_id=2106615296 node_paths=PackedStringArray("player")]
 script = ExtResource("1_6cmfq")
 player = NodePath("Player")
-
-[node name="Node" type="Node" parent="." unique_id=2048351671]
-script = ExtResource("2_ucnbe")
 
 [node name="CurseManager" type="Node" parent="." unique_id=864293769]
 script = ExtResource("2_pf1wf")
