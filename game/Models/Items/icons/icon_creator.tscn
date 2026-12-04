@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://66rsr4mvt62k"]
+
+[ext_resource type="Script" uid="uid://cjc78wajoi2ky" path="res://Models/Items/icons/icon_creator.gd" id="1_jqa7t"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tx3ma"]
+viewport_path = NodePath("SubViewport")
+
+[node name="IconCreator" type="Node3D" unique_id=1706372335]
+script = ExtResource("1_jqa7t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=162526717]
+texture = SubResource("ViewportTexture_tx3ma")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=169530012]
+transparent_bg = true
+
+[node name="Node3D" type="Node3D" parent="SubViewport" unique_id=1271666409]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewport/Node3D" unique_id=467893232]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.46900272, 0.52179766, -1.3139238)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport/Node3D" unique_id=1755744093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3301816, 2.4434652, 11.585571)
+projection = 1
+size = 4.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Node3D" unique_id=1138766137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0094752, 3.5333729, 1.8393817)
+light_color = Color(0.71250796, 0.6292427, 5.390644e-06, 1)
+light_energy = 10.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="SubViewport/Node3D" unique_id=2118364610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9684968, -4.2371902, -4.2373977)
+light_energy = 5.0
+omni_range = 15.0

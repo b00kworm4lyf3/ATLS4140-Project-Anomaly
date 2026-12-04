@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dipygexj8688r"]
+
+[ext_resource type="ArrayMesh" uid="uid://dijj3yk2m804p" path="res://Models/Items/meshes/vase_mesh.tres" id="1_r2n47"]
+
+[node name="Vase1" type="Node3D" unique_id=586317815]
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=771104955]
+mesh = ExtResource("1_r2n47")

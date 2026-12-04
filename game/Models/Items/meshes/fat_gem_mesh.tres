@@ -1,0 +1,44 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://bfi7bgpbgu0en"]
+
+[ext_resource type="Texture2D" uid="uid://cvmseud1fcdqm" path="res://Models/Items/Gem_fat_fat_gem.png" id="1_6uyam"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7f6d"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_6uyam")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5oxwj"]
+_surfaces = [{
+"aabb": AABB(-4.58424, -3.2031796, -4.820155, 9.16848, 4.3956504, 8.719742),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("BwACAAAAAAACAAMABwAEAAIAAgAFAAMABAAFAAIAAwAFAAgAAQAFAAQACAAFAAEABgAEAAcABgABAAQAAAAJAAcABwAJAAYAAAADAAoACgADAAgACgAJAAAACwABAAYACwAIAAEABgAJAAsACgAIAAsACwAJAAoA"),
+"lods": [5.5460453, PackedByteArray("AAAEAAIABAAFAAIABgAEAAAAAQAFAAQABgABAAQAAwAFAAEABgADAAEAAgAFAAMAAAADAAYAAAACAAMA"), 8.319068, PackedByteArray("AAABAAIAAwACAAEAAAACAAMAAAADAAEA")],
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("z7r//5/iAAD/f2maAAAAABrPaZr//wAA5DBpmv//AAD//2mayGEAAP9/AACCjQAA/3///04kAAAn3///AG0AAAAAaZrIYQAA/3///4KNAAAvRf//n+IAANcg//8AbQAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "Gem_fat_Circle_001"
+_surfaces = [{
+"aabb": AABB(-4.58424, -3.2031796, -4.820155, 9.16848, 4.3956504, 8.719742),
+"attribute_data": PackedByteArray("WTW8sO9vfGvhKyLKhADjkG9+GLz/paSFA+bA3e9vKLMeWVZ6sbcYvAPmcZrnWvqhsxuNkvsqYVcnMmZx/6WM8qYyznFYPm+Qmh0Yks81FrDbV9h7z1lVog=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("CwACAAAAAAACAAMACwAHAAIAAAADAAwACAAHAAsADAADAA0ACAABAAcADAANAA4ADgABAAgADgANAAEADwAJAAYABgAJAAoABAAJAA8ACgAJAAUABQAJAAQAEAARABIAEgARABMAFAARABAAEwARABUAFQARABQA"),
+"lods": [5.5460453, PackedByteArray("AAAHAAIAAAACAAMACAAHAAAAAAADAAgACAABAAcACAADAAEABAAJAAYABgAJAAoABQAJAAQACgAJAAUA"), 8.319068, PackedByteArray("AAABAAIAAAADAAEAAAACAAMABAAFAAYA")],
+"material": SubResource("StandardMaterial3D_p7f6d"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 22,
+"vertex_data": PackedByteArray("z7r//5/iqrP/f2maAADz+BrPaZr//9aa5DBpmv//QsfkMGma//8BwhrPaZr//3ic/39pmgAAIvn//2mayGE00v9///9OJJjd/38AAIKNdMj//2mayGFgziff//8AbT7JL0X//5/idsQAAGmayGG9/dcg//8AbV7cAABpmshhQPXXIP//AG1c2v9///+CjZ7HL0X//5/iU7/Puv//n+L7sP9///9OJFvcJ9///wBtS8hB1KkvTR31nzBTzx7P4OXtK1+BktRxIy4nJgNd9JQkL2jbg0iaQLJf5UztIy3FcDVW8N419Ds1dn/uEkPBNo6CLvErRrfgcEFI9Pc7K9UXNkjfY04Tx3c7")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_5oxwj")

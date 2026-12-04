@@ -14,5 +14,5 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=975133577]
+[node name="BoxContainer" type="BoxContainer" parent="MarginContainer" unique_id=2067615628]
 layout_mode = 2
