@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 	
 	if move_direction.length() > 0.2:
 		_last_movement_direction = move_direction
-		var target_angle := Vector3.FORWARD.signed_angle_to(_last_movement_direction, Vector3.UP)
+		var target_angle := Vector3.BACK.signed_angle_to(_last_movement_direction, Vector3.UP)
 		_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
 
 	var ground_speed := Vector2(velocity.x, velocity.z).length()
