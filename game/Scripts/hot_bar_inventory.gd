@@ -1,8 +1,11 @@
 extends PanelContainer
+class_name HotBar
 
 signal hot_bar_use(index: int)
 
 const Slot = preload("res://Inventory/slot.tscn")
+
+signal slot_selected_name(item_name: String)
 
 @export var start_index: int = 0
 @export var end_index: int = 5
@@ -17,27 +20,32 @@ var inventory_data_reference: InventoryData
 func _ready() -> void:
 	box_container.vertical = vertical
 
-#func _unhandled_key_input(event: InputEvent) -> void:
-	#if not event.is_pressed() or event.is_echo():
-		#return
-		#
-	#var key_position = selection_keys.find(event.keycode)
-	#if key_position != -1 and key_position < h_box_container.get_child_count():
-		#select_slot(key_position)
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event.is_pressed() or event.is_echo():
+		return
+		
+	var key_position = selection_keys.find(event.keycode)
+	if key_position != -1 and key_position < end_index - start_index:
+		select_slot(key_position)
 	
-#func select_slot(local_index: int) -> void:
-	#selected_index = local_index
-	#update_slot_selected()
-	#slot_selected.emit(start_index + selected_index)
+func select_slot(local_index: int) -> void:
+	selected_index = local_index
+	update_slot_selected()
+	if(inventory_data_reference.slot_datas[start_index + selected_index]):
+		slot_selected_name.emit(inventory_data_reference.slot_datas[start_index + selected_index].item_data.name)
+	else:
+		slot_selected_name.emit("")
 
 func set_inventory_data(inventory_data: InventoryData) -> void:
 		inventory_data.inventory_updated.connect(populate_hot_bar)
+		inventory_data_reference = inventory_data
 		populate_hot_bar(inventory_data)
 		hot_bar_use.connect(inventory_data.use_data_slot)
 		
 
 func populate_hot_bar(inventory_data: InventoryData) -> void:
 	for child in box_container.get_children():
+			box_container.remove_child(child)
 			child.queue_free()
 		
 	for slot_data in inventory_data.slot_datas.slice(start_index, end_index):
@@ -47,7 +55,9 @@ func populate_hot_bar(inventory_data: InventoryData) -> void:
 		if slot_data:
 			slot.set_slot_data(slot_data)
 			
-#func update_slot_selected() -> void:
-	#var slots = h_box_container.get_children()
-	#for i in range(slots.size()):
-		#slots[i].modulate = 
+	update_slot_selected()
+			
+func update_slot_selected() -> void:
+	var slots = box_container.get_children()
+	for i in range(slots.size()):
+		slots[i].set_highlighted(i == selected_index)

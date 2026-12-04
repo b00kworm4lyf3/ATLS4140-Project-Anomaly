@@ -3,16 +3,6 @@
 [ext_resource type="Script" uid="uid://dg2emrq3ljmie" path="res://Scripts/player.gd" id="1_g7vea"]
 [ext_resource type="PackedScene" uid="uid://b77prrxs0vwl1" path="res://Models/Player/Player.glb" id="2_jau0d"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g7vea"]
-
-[sub_resource type="Gradient" id="Gradient_g7vea"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_jau0d"]
-gradient = SubResource("Gradient_g7vea")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g7vea"]
-albedo_texture = SubResource("GradientTexture2D_jau0d")
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a313c"]
 radius = 0.49804688
 height = 1.8811035
@@ -21,13 +11,6 @@ height = 1.8811035
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1724800339]
 script = ExtResource("1_g7vea")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=537763193]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-visible = false
-mesh = SubResource("CapsuleMesh_g7vea")
-surface_material_override/0 = SubResource("StandardMaterial3D_g7vea")
 
 [node name="Player" parent="." unique_id=239224117 instance=ExtResource("2_jau0d")]
 unique_name_in_owner = true
