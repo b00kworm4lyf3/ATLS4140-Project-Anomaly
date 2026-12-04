@@ -39,5 +39,6 @@ func _show_item_name(item_name: String) -> void:
 func _on_inventory_interface_drop_slot_data(slot_data: SlotData) -> void:
 	var inspectable = InspectableScene.instantiate()
 	inspectable.item_data = slot_data.item_data
+	inspectable.curse = slot_data.curse
 	inspectable.position = player.get_drop_position()
 	add_child(inspectable)
