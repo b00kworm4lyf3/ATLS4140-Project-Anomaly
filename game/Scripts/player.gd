@@ -4,7 +4,7 @@ extends CharacterBody3D
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.10
 
 @export_group("Movement")
-@export var move_speed := 8.0
+@export var move_speed := 4.0
 @export var acceleration := 20.0
 @export var rotation_speed := 12.0
 @export var jump_impulse := 12.0
