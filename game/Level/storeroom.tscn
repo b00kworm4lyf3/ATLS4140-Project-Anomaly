@@ -10,14 +10,16 @@
 [ext_resource type="Material" uid="uid://c0alqavwl1vpa" path="res://Materials/wood_floor.tres" id="3_vtq7t"]
 [ext_resource type="PackedScene" uid="uid://cy8ccn5q8uev2" path="res://inspect_overlay.tscn" id="3_xb1tv"]
 [ext_resource type="Material" uid="uid://cljii48nh02s5" path="res://Models/textures/wood_floor.tres" id="4_bb0dm"]
-[ext_resource type="PackedScene" uid="uid://dysypqv2l18dx" path="res://Models/Items/Vase1.glb" id="5_xesp1"]
-[ext_resource type="PackedScene" uid="uid://c38mkdaxd2n25" path="res://Models/Items/Gem_Sharp.glb" id="6_q45v0"]
-[ext_resource type="PackedScene" uid="uid://d4c4i1iela8py" path="res://Models/Items/Gem_fat.glb" id="7_fwbs1"]
 [ext_resource type="PackedScene" uid="uid://dxdci3g86rww8" path="res://Models/Scene/Staue.glb" id="7_pf1wf"]
 [ext_resource type="PackedScene" uid="uid://cpew4bp711qnr" path="res://Models/Items/spear.glb" id="7_puvs6"]
-[ext_resource type="PackedScene" uid="uid://cn0wigh8ob2x6" path="res://Models/Items/Coin.glb" id="8_xb1tv"]
 [ext_resource type="PackedScene" uid="uid://rnxo4in370gt" path="res://inspectable.tscn" id="9_8rc8y"]
 [ext_resource type="Resource" uid="uid://b85hjdvlwx124" path="res://Models/Items/Vase1.tres" id="10_6cmfq"]
+[ext_resource type="Resource" uid="uid://m3ek6h25jdf6" path="res://Models/Items/gem_fat.tres" id="12_pf1wf"]
+[ext_resource type="Resource" uid="uid://bf8okopibgptf" path="res://Models/Items/coin.tres" id="13_ucnbe"]
+[ext_resource type="Resource" uid="uid://cqdnllmt3l7si" path="res://Models/Items/gem_sharp.tres" id="14_ucnbe"]
+[ext_resource type="Script" uid="uid://c005f7gapg6yy" path="res://Scripts/inventory_data.gd" id="17_hbhlr"]
+[ext_resource type="Script" uid="uid://crewve37xqu44" path="res://Scripts/slot_data.gd" id="18_xqrtb"]
+[ext_resource type="Script" uid="uid://canj6bd6ah6tu" path="res://Scripts/inventory_data_tool.gd" id="19_6f3ao"]
 
 [sub_resource type="Environment" id="Environment_ahyey"]
 background_mode = 1
@@ -29,6 +31,15 @@ tonemap_mode = 3
 glow_enabled = true
 fog_enabled = true
 fog_density = 0.03
+
+[sub_resource type="Resource" id="Resource_puvs6"]
+script = ExtResource("17_hbhlr")
+slot_datas = Array[ExtResource("18_xqrtb")]([null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://c005f7gapg6yy"
+
+[sub_resource type="Resource" id="Resource_hbhlr"]
+script = ExtResource("19_6f3ao")
+metadata/_custom_type_script = "uid://canj6bd6ah6tu"
 
 [node name="Storeroom" type="Node3D" unique_id=2106615296 node_paths=PackedStringArray("player")]
 script = ExtResource("1_6cmfq")
@@ -252,23 +263,29 @@ item_data = ExtResource("10_6cmfq")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
 item_data = ExtResource("10_6cmfq")
 
-[node name="Vase2" parent="Props" unique_id=1420788163 instance=ExtResource("5_xesp1")]
+[node name="inspectable_vase2" parent="Props" unique_id=770417721 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.09244, 0.19394255, 3.9969769)
+item_data = ExtResource("10_6cmfq")
 
-[node name="Gem_Sharp" parent="Props" unique_id=2075481011 instance=ExtResource("6_q45v0")]
+[node name="inspectable_gem_sharp" parent="Props" unique_id=1453324422 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.36487675, -0.93105584, 4.0697742e-08, 0, -4.371139e-08, -1, 0.93105584, 0.36487675, -1.5949269e-08, 37.61363, 1.1630841, 2.5250826)
+item_data = ExtResource("14_ucnbe")
 
-[node name="Gem_Sharp2" parent="Props" unique_id=170292584 instance=ExtResource("6_q45v0")]
+[node name="inspectable_gem_sharp_2" parent="Props" unique_id=1845157280 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.9018325, -0.43208575, 1.8887068e-08, 0, -4.371139e-08, -1, 0.43208575, 0.9018325, -3.9420353e-08, 37.61363, 1.1630841, 9.497933)
+item_data = ExtResource("14_ucnbe")
 
-[node name="Gem_fat" parent="Props" unique_id=1207489091 instance=ExtResource("7_fwbs1")]
+[node name="Inspectable_gem_fat" parent="Props" unique_id=1195880169 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.274494, 0.45620084, -0.429623)
+item_data = ExtResource("12_pf1wf")
 
-[node name="Coin" parent="Props" unique_id=1733802825 instance=ExtResource("8_xb1tv")]
+[node name="Inspectable_coin" parent="Props" unique_id=1700608974 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.017994, 0.0891377, 11.393005)
+item_data = ExtResource("13_ucnbe")
 
-[node name="Coin2" parent="Props" unique_id=104391621 instance=ExtResource("8_xb1tv")]
+[node name="Inspectable_coin_2" parent="Props" unique_id=876481262 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0, 1, 27.254221, 0.122004956, 11.448944)
+item_data = ExtResource("13_ucnbe")
 
 [node name="Staue" parent="Props" unique_id=246588807 instance=ExtResource("7_pf1wf")]
 transform = Transform3D(2.48, 0, 0, 0, 2.48, 0, 0, 0, 2.48, 30.904598, 0.052785978, -0.5235441)
@@ -296,6 +313,8 @@ transform = Transform3D(0.024193548, 0, 0, 0, 0.024193548, 0, 0, 0, 0.024193548,
 
 [node name="Player" parent="." unique_id=1724800339 instance=ExtResource("1_1eo4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 15.5)
+inventory_data = SubResource("Resource_puvs6")
+tool_data = SubResource("Resource_hbhlr")
 
 [node name="DebugFlashlight" type="SpotLight3D" parent="Player/CameraPivot/SpringArm3D/Camera3D" parent_id_path=PackedInt32Array(1724800339, 1445311647) index="0" unique_id=1047123360]
 light_energy = 2.0
