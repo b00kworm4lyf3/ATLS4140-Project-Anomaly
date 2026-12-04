@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://dysypqv2l18dx" path="res://Models/Items/Vase1.glb" id="5_xesp1"]
 [ext_resource type="PackedScene" uid="uid://c38mkdaxd2n25" path="res://Models/Items/Gem_Sharp.glb" id="6_q45v0"]
 [ext_resource type="PackedScene" uid="uid://d4c4i1iela8py" path="res://Models/Items/Gem_fat.glb" id="7_fwbs1"]
+[ext_resource type="PackedScene" uid="uid://dxdci3g86rww8" path="res://Models/Scene/Staue.glb" id="7_pf1wf"]
+[ext_resource type="PackedScene" uid="uid://cpew4bp711qnr" path="res://Models/Items/spear.glb" id="7_puvs6"]
 [ext_resource type="PackedScene" uid="uid://cn0wigh8ob2x6" path="res://Models/Items/Coin.glb" id="8_xb1tv"]
 [ext_resource type="PackedScene" uid="uid://rnxo4in370gt" path="res://inspectable.tscn" id="9_8rc8y"]
 [ext_resource type="Resource" uid="uid://b85hjdvlwx124" path="res://Models/Items/Vase1.tres" id="10_6cmfq"]
@@ -228,18 +230,6 @@ material_override = ExtResource("1_ugsol")
 use_collision = true
 size = Vector3(0.8, 1.1, 0.8)
 
-[node name="StatueL" type="CSGBox3D" parent="Props" unique_id=355155703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1.6, -0.2)
-material_override = ExtResource("1_ugsol")
-use_collision = true
-size = Vector3(1.2, 3.2, 1.2)
-
-[node name="StatueR" type="CSGBox3D" parent="Props" unique_id=769478469]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.2, 1.6, -0.2)
-material_override = ExtResource("1_ugsol")
-use_collision = true
-size = Vector3(1.2, 3.2, 1.2)
-
 [node name="VaultCrateA" type="CSGBox3D" parent="Props" unique_id=1459136204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0.7, 12)
 material_override = ExtResource("3_vtq7t")
@@ -254,6 +244,10 @@ size = Vector3(1.2, 1.2, 1.2)
 
 [node name="inspectable_vase1" parent="Props" unique_id=1959001064 instance=ExtResource("9_8rc8y")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 27.136919, 0.19394255, 3.9969769)
+item_data = ExtResource("10_6cmfq")
+
+[node name="inspectable_v3" parent="Props" unique_id=453348164 instance=ExtResource("9_8rc8y")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.4909246, 0.058545828, 0.51763034)
 item_data = ExtResource("10_6cmfq")
 
 [node name="Vase3" parent="Props" unique_id=1116661347 instance=ExtResource("5_xesp1")]
@@ -277,12 +271,35 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 27.017994, 0.0891377, 1
 [node name="Coin2" parent="Props" unique_id=104391621 instance=ExtResource("8_xb1tv")]
 transform = Transform3D(0.18793853, 0.06840403, 0, -0.06840403, 0.18793853, 0, 0, 0, 0.2, 27.254221, 0.122004956, 11.448944)
 
+[node name="Staue" parent="Props" unique_id=246588807 instance=ExtResource("7_pf1wf")]
+transform = Transform3D(2.48, 0, 0, 0, 2.48, 0, 0, 0, 2.48, 30.904598, 0.052785978, -0.5235441)
+
+[node name="spear" parent="Props/Staue" unique_id=1442174483 instance=ExtResource("7_puvs6")]
+transform = Transform3D(0.024193548, 0, 0, 0, 0.024193548, 0, 0, 0, 0.024193548, 0.22469139, 1.7507049, 0.24824113)
+
+[node name="Staue3" parent="Props" unique_id=139357526 instance=ExtResource("7_pf1wf")]
+transform = Transform3D(-2.48, 0, -2.1680849e-07, 0, 2.48, 0, 2.1680849e-07, 0, -2.48, 30.904598, 0.052785978, 12.414849)
+
+[node name="spear" parent="Props/Staue3" unique_id=1262000084 instance=ExtResource("7_puvs6")]
+transform = Transform3D(0.024193548, 0, 0, 0, 0.024193548, 0, 0, 0, 0.024193548, 0.22469139, 1.7507049, 0.24824113)
+
+[node name="Staue4" parent="Props" unique_id=229940450 instance=ExtResource("7_pf1wf")]
+transform = Transform3D(-2.48, 0, -2.1680849e-07, 0, 2.48, 0, 2.1680849e-07, 0, -2.48, 36.823708, 0.052785978, 12.414849)
+
+[node name="spear" parent="Props/Staue4" unique_id=2125616403 instance=ExtResource("7_puvs6")]
+transform = Transform3D(0.024193548, 0, 0, 0, 0.024193548, 0, 0, 0, 0.024193548, 0.22469139, 1.7507049, 0.24824113)
+
+[node name="Staue2" parent="Props" unique_id=1577579809 instance=ExtResource("7_pf1wf")]
+transform = Transform3D(2.48, 0, 0, 0, 2.48, 0, 0, 0, 2.48, 36.131237, 0.052785978, -0.5235441)
+
+[node name="spear2" parent="Props/Staue2" unique_id=920326660 instance=ExtResource("7_puvs6")]
+transform = Transform3D(0.024193548, 0, 0, 0, 0.024193548, 0, 0, 0, 0.024193548, 0.22243881, 1.7507049, 0.24824113)
+
 [node name="Player" parent="." unique_id=1724800339 instance=ExtResource("1_1eo4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 15.5)
 
 [node name="DebugFlashlight" type="SpotLight3D" parent="Player/CameraPivot/SpringArm3D/Camera3D" parent_id_path=PackedInt32Array(1724800339, 1445311647) index="0" unique_id=1047123360]
 light_energy = 2.0
-shadow_enabled = true
 spot_range = 12.0
 spot_angle = 25.0
 
@@ -392,6 +409,20 @@ spot_angle = 25.0
 
 [node name="TorchL" type="OmniLight3D" parent="Lights" unique_id=1906489582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 3.5, 0.6)
+light_color = Color(1, 0.5019608, 0.2, 1)
+light_energy = 0.6
+omni_range = 4.0
+script = ExtResource("2_6leve")
+
+[node name="TorchL2" type="OmniLight3D" parent="Lights" unique_id=813489799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 3.5, 11.487565)
+light_color = Color(1, 0.5019608, 0.2, 1)
+light_energy = 0.6
+omni_range = 4.0
+script = ExtResource("2_6leve")
+
+[node name="TorchL3" type="OmniLight3D" parent="Lights" unique_id=518814884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.834133, 3.5, 11.487565)
 light_color = Color(1, 0.5019608, 0.2, 1)
 light_energy = 0.6
 omni_range = 4.0
