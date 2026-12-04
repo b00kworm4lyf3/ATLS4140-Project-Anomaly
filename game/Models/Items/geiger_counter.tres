@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GeigerCounter" format=3 uid="uid://dql2423hdi84m"]
+
+[ext_resource type="Script" uid="uid://baoxxsip8t067" path="res://Scripts/geiger_counter.gd" id="1_d0pbq"]
+[ext_resource type="Texture2D" uid="uid://3gs2tdjum4w4" path="res://Models/Items/icons/geiger.png" id="2_w1rhy"]
+
+[resource]
+script = ExtResource("1_d0pbq")
+name = "Geiger Counter"
+texture = ExtResource("2_w1rhy")
+metadata/_custom_type_script = "uid://baoxxsip8t067"

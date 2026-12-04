@@ -12,8 +12,10 @@
 [ext_resource type="Script" uid="uid://canj6bd6ah6tu" path="res://Scripts/inventory_data_tool.gd" id="9_d1b21"]
 [ext_resource type="Resource" uid="uid://cqdnllmt3l7si" path="res://Models/Items/gem_sharp.tres" id="9_rc7cs"]
 [ext_resource type="Script" uid="uid://crewve37xqu44" path="res://Scripts/slot_data.gd" id="10_cqdos"]
+[ext_resource type="Resource" uid="uid://drwl6ncsghoq" path="res://Models/Items/flashlight.tres" id="10_s2xbw"]
 [ext_resource type="Resource" uid="uid://b85hjdvlwx124" path="res://Models/Items/Vase1.tres" id="11_r6p7k"]
 [ext_resource type="Resource" uid="uid://bf8okopibgptf" path="res://Models/Items/coin.tres" id="11_rc7cs"]
+[ext_resource type="Resource" uid="uid://dql2423hdi84m" path="res://Models/Items/geiger_counter.tres" id="11_rdfvj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_njov2"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -31,9 +33,19 @@ script = ExtResource("6_r6p7k")
 slot_datas = Array[ExtResource("10_cqdos")]([null, null, null, null, null])
 metadata/_custom_type_script = "uid://c005f7gapg6yy"
 
+[sub_resource type="Resource" id="Resource_w1rhy"]
+script = ExtResource("10_cqdos")
+item_data = ExtResource("10_s2xbw")
+metadata/_custom_type_script = "uid://crewve37xqu44"
+
+[sub_resource type="Resource" id="Resource_pfs4k"]
+script = ExtResource("10_cqdos")
+item_data = ExtResource("11_rdfvj")
+metadata/_custom_type_script = "uid://crewve37xqu44"
+
 [sub_resource type="Resource" id="Resource_h1raf"]
 script = ExtResource("9_d1b21")
-slot_datas = Array[ExtResource("10_cqdos")]([null, null])
+slot_datas = Array[ExtResource("10_cqdos")]([SubResource("Resource_w1rhy"), SubResource("Resource_pfs4k")])
 metadata/_custom_type_script = "uid://canj6bd6ah6tu"
 
 [node name="Node3D" type="Node3D" unique_id=1860616680]
@@ -89,6 +101,7 @@ grow_horizontal = 0
 grow_vertical = 2
 end_index = 2
 selection_keys = Array[int]([74, 75])
+is_tool_slot = true
 vertical = true
 
 [node name="ItemOrToolName" type="Label" parent="UI" unique_id=1668428341]

@@ -24,4 +24,3 @@ static func roll(rng: RandomNumberGenerator) -> CurseProf:
 
 func _to_string() -> String: #DEBUG
 	return "glows=%s (#%s) clicks=%s (pitch %.2f)" % [glows, glow_color.to_html(false), clicks, pitch]
-
