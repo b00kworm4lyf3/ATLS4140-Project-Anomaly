@@ -14,6 +14,7 @@ var _in_overlay := false
 var _glow_amt := 0.0
 var _click_amt := 0.0
 var _base_energy := 1.0
+var _glow_mat: StandardMaterial3D #wants to be a fun shader l8r
 
 func _active_tool() -> StringName:
 	return StringName(PlayerManager.current_tool_name)
@@ -32,6 +33,15 @@ func apply(p: CurseProf, in_overlay := false) -> void:
 	if p.clicks:
 		click.play()
 
+	_glow_mat = StandardMaterial3D.new()
+	_glow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_glow_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_glow_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_glow_mat.albedo_color = Color.BLACK
+	if p.glows:
+		for mi: MeshInstance3D in get_parent().find_children("*", "MeshInstance3D", true, false):
+			mi.material_overlay = _glow_mat
+
 func _process(delta: float) -> void:
 	if not _prof:
 		return
@@ -42,6 +52,7 @@ func _process(delta: float) -> void:
 	var glow_time := glow_fade_in if lit else glow_fade_out
 	_glow_amt = move_toward(_glow_amt, 1.0 if lit else 0.0, delta/glow_time)
 	glow.light_energy = _base_energy * _glow_amt
+	_glow_mat.albedo_color = _prof.glow_color * _glow_amt
 
 	_click_amt = move_toward(_click_amt, 1.0 if detected else 0.0, delta/click_fade)
 	click.volume_db = linear_to_db(maxf(_click_amt, 0.001))
